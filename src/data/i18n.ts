@@ -143,6 +143,16 @@ export const translations = {
     footer_link_portfolio: 'projects',
     footer_link_blog: 'writing',
     footer_link_files: 'files',
+    footer_link_ai: 'ai',
+
+    // AI note
+    ai_title: 'AI, as a tool',
+    ai_subtitle: 'A short note on how I use AI in coding.',
+    ai_p1: 'I see AI as a tool. That is the whole position. It is not magic, and it is not useless. It is a tool that helps me build things.',
+    ai_p2: 'I understand why people who treat coding as an art form get upset. In some ways I agree with them: code can be beautiful, and there is real craft in a well-written system. I just do not share the feeling that my own code has to be art. For me it is a way to make something that works.',
+    ai_p3: 'That is why I use AI when it helps. It lets me create at a 100x pace, and often at a higher level and with a more secure result than I would get on my own. The tool is only as good as what I ask it to do, and I still have to read, test and own the result.',
+    ai_p4: 'What I do not endorse is AI slop. Generating things just because you can, with no real use case, makes the internet worse. I honestly think the internet would benefit from less AI, not more. Even I fall victim to the slopification sometimes. I try to notice it, remove it, and go back to building things that have a point.',
+    ai_p5: 'Use the tool where it helps. Do not use it to make the internet louder.',
 
     // 404 Page
     not_found_status: '404',
@@ -340,6 +350,16 @@ export const translations = {
     footer_link_portfolio: 'projekt',
     footer_link_blog: 'texter',
     footer_link_files: 'filer',
+    footer_link_ai: 'ai',
+
+    // AI note
+    ai_title: 'AI som verktyg',
+    ai_subtitle: 'Några korta tankar om hur jag använder AI när jag kodar.',
+    ai_p1: 'Jag ser AI som ett verktyg, helt enkelt. Varken magi eller värdelöst – det hjälper mig att bygga saker.',
+    ai_p2: 'Jag förstår att folk som ser programmering som en konstform blir upprörda. På sätt och vis håller jag med: kod kan vara vacker, och det finns riktigt hantverk i ett välskrivet system. Jag känner bara inte att min egen kod måste vara konst. För mig är kod ett sätt att bygga något som fungerar.',
+    ai_p3: 'Det är därför jag använder AI när det hjälper. Det gör att jag kan bygga i 100x tempo, ofta på en högre nivå och med ett säkrare resultat än vad jag skulle fått fram på egen hand. Men verktyget är bara så bra som det jag ber det göra, och jag måste fortfarande läsa, testa och ta ansvar för resultatet.',
+    ai_p4: 'Det jag inte står bakom är AI-slop. Att generera saker bara för att man kan, utan något riktigt syfte, gör internet sämre. Jag tror faktiskt att internet skulle må bättre av mindre AI, inte mer. Även jag råkar ut för slopifieringen ibland. Jag försöker upptäcka det, rensa bort det och gå tillbaka till att bygga saker som har en poäng.',
+    ai_p5: 'Använd verktyget när det hjälper. Använd det inte för att göra internet mer högljutt.',
 
     // 404 Page
     not_found_status: '404',

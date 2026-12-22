@@ -1,0 +1,62 @@
+---
+// src/pages/ai.astro - Note on AI use
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import InteractiveTerminal from '../components/InteractiveTerminal.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+  titleEn="AI, as a tool // gulo"
+  titleSv="AI, som ett verktyg // gulo"
+  descriptionEn="A short note on how I use AI in coding."
+  descriptionSv="En kort anteckning om hur jag använder AI när jag kodar."
+  type="article"
+>
+  <Header />
+
+  <InteractiveTerminal isSubpage={true} />
+
+  <main id="main-content" tabindex="-1" class="w-full py-4 outline-none" style="--page-accent:#10b981;">
+    <div class="w-full max-w-[46rem] space-y-8">
+      <nav class="flex flex-wrap items-center gap-2 text-xs text-[#8b949e]" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-[#e6edf3] transition-colors" data-i18n="thoughts_breadcrumb_home">Home</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-[#e6edf3]" data-i18n="footer_link_ai">ai</span>
+      </nav>
+
+      <header class="pb-6 border-b border-[#30363d]">
+        <h1 class="font-serif text-3xl sm:text-4xl font-medium text-[#e6edf3] tracking-tight leading-[1.14]" data-i18n="ai_title">
+          AI, as a tool
+        </h1>
+        <p class="mt-4 max-w-[62ch] font-serif text-lg sm:text-xl leading-relaxed text-[#b0bac4]" data-i18n="ai_subtitle">
+          A short note on how I use AI in coding.
+        </p>
+      </header>
+
+      <article class="prose prose-invert max-w-none text-[#e6edf3] prose-p:text-[#cbd6d1]">
+        <p data-i18n="ai_p1">
+          I see AI as a tool. That is the whole position. It is not magic, and it is not useless. It is a tool that helps me build things.
+        </p>
+        <p data-i18n="ai_p2">
+          I understand why people who treat coding as an art form get upset. In some ways I agree with them: code can be beautiful, and there is real craft in a well-written system. I just do not share the feeling that my own code has to be art. For me it is a way to make something that works.
+        </p>
+        <p data-i18n="ai_p3">
+          That is why I use AI when it helps. It lets me create at a 100x pace, and often at a higher level and with a more secure result than I would get on my own. The tool is only as good as what I ask it to do, and I still have to read, test and own the result.
+        </p>
+        <p data-i18n="ai_p4">
+          What I do not endorse is AI slop. Generating things just because you can, with no real use case, makes the internet worse. I honestly think the internet would benefit from less AI, not more. Even I fall victim to the slopification sometimes. I try to notice it, remove it, and go back to building things that have a point.
+        </p>
+        <p data-i18n="ai_p5">
+          Use the tool where it helps. Do not use it to make the internet louder.
+        </p>
+      </article>
+
+      <div class="pt-6 border-t border-[#30363d] flex flex-wrap items-center justify-between gap-3 text-xs">
+        <a href="/" class="text-[#10b981] hover:underline underline-offset-4 transition-colors" data-i18n="thoughts_back_home">Back home</a>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>

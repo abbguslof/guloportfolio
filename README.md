@@ -203,7 +203,7 @@ guloportfolio/
 │   ├── data/                 # i18n, fastfetch, status, and terminal files
 │   ├── db/                   # Supabase client (optional backend)
 │   ├── layouts/              # CSP, Open Graph, SEO, and canonical URL
-│   ├── pages/                # index, projects, thoughts, files, 404
+│   ├── pages/                # index, projects, thoughts, files, ai, 404
 │   ├── scripts/              # Terminal dispatcher, calc, git, nvim, i18n
 │   └── styles/               # Tailwind v4 theme and global styles
 ├── supabase/
