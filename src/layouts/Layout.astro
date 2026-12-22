@@ -111,6 +111,10 @@ const ogImageUrl = new URL(image, siteUrl).toString();
     >
       Skip to content
     </a>
+    <!-- Hidden honeypot link for naive mailto harvesters -->
+    <div hidden aria-hidden="true" class="hidden">
+      <a href="mailto:dumbassclanker@gulo.se" tabindex="-1" rel="nofollow">dumbassclanker@gulo.se</a>
+    </div>
     <!-- Living, ultra-subtle ambient background -->
     <AmbientBackground />
 
@@ -122,8 +126,10 @@ const ogImageUrl = new URL(image, siteUrl).toString();
     <script>
       import '../scripts/i18n-client';
       import { initKeyboardNav } from '../scripts/keyboard-nav';
+      import { initEmailLinks } from '../scripts/email-links';
 
       initKeyboardNav();
+      initEmailLinks();
 
       function setupCodeCopyButtons() {
         document.querySelectorAll('pre').forEach((pre) => {

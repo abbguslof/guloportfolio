@@ -1,5 +1,5 @@
 # Contact
-- Email: [gurra@gulo.se](mailto:gurra@gulo.se)
+- Email: [gurra@gulo.se](email:gurra@gulo.se)
 - GitHub: [github.com/abbguslof](https://github.com/abbguslof)
 - LinkedIn: [linkedin.com/in/gustavlofqvist](https://www.linkedin.com/in/gustavlofqvist/)
 - Discord: guslof

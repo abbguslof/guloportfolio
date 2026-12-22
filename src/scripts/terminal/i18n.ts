@@ -648,7 +648,7 @@ export function getCvOutput(lang: LangCode): string {
   ${section(isSv ? 'Simning' : 'Swimming', athletics)}
 
   <div class="text-[11px] text-[#8b949e] border-t border-[#30363d]/50 pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
-    <span>${isSv ? 'Fullständigt CV via e-post:' : 'Full CV by email:'} <a href="mailto:gurra@gulo.se" class="text-[#e6edf3] underline decoration-[#484f58] underline-offset-2 hover:text-[#10b981]">gurra@gulo.se</a></span>
+    <span>${isSv ? 'Fullständigt CV via e-post:' : 'Full CV by email:'} <a href="#" data-email-link data-email-user="gurra" data-email-domain="gulo.se" class="text-[#e6edf3] underline decoration-[#484f58] underline-offset-2 hover:text-[#10b981]">gurra@gulo.se</a></span>
     <span><span class="text-[#10b981]">[contact]</span> ${isSv ? 'för länkar' : 'for links'}</span>
   </div>
 </div>`;

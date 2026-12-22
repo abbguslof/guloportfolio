@@ -159,6 +159,7 @@ For schema details and writing guidelines, read [AUTHORING.md](AUTHORING.md).
 - **No secrets in git**: `.env.local` and `.env.*` are ignored, and so is the personal `.obsidian/` vault, which can hold API keys. Only `.env.example` with placeholder values is committed.
 - **Dependencies**: run `npm audit` after dependency changes.
 - **No external CDNs**: fonts and vendor code are bundled locally.
+- **Scrapers**: `public/robots.txt` opts out known AI and aggressive SEO crawlers while allowing normal search engines. Email links are assembled in the browser on interaction, and a hidden honeypot `mailto:` link catches naive harvesters.
 
 ## Core Features
 

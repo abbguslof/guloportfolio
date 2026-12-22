@@ -369,7 +369,7 @@ const dynamicFileSystemSv = {
             <a href="/projects" class="text-[#e6edf3] hover:text-[#10b981] underline decoration-[#484f58] underline-offset-4 transition-colors whitespace-nowrap" data-i18n="nav_projects">projects</a>
             <a href="/files" class="text-[#e6edf3] hover:text-[#10b981] underline decoration-[#484f58] underline-offset-4 transition-colors whitespace-nowrap" data-i18n="nav_files">files</a>
             <a href="https://github.com/abbguslof" target="_blank" rel="noopener noreferrer" class="text-[#e6edf3] hover:text-[#10b981] underline decoration-[#484f58] underline-offset-4 transition-colors whitespace-nowrap">github</a>
-            <a href="mailto:gurra@gulo.se" class="text-[#e6edf3] hover:text-[#10b981] underline decoration-[#484f58] underline-offset-4 transition-colors whitespace-nowrap">email</a>
+            <a href="#" data-email-link data-email-user="gurra" data-email-domain="gulo.se" class="text-[#e6edf3] hover:text-[#10b981] underline decoration-[#484f58] underline-offset-4 transition-colors whitespace-nowrap">email</a>
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 pt-1">
@@ -1766,9 +1766,13 @@ const dynamicFileSystemSv = {
 
       const formatInline = (text: string): string => {
         let html = escapeHtml(text);
-        html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label, url) =>
-          `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="text-[#e6edf3] underline decoration-[#484f58] underline-offset-2 hover:text-[#10b981]">${escapeHtml(label)}</a>`
-        );
+        html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_m, label, url) => {
+          if (url.startsWith('email:')) {
+            const [user, domain] = url.slice(6).split('@');
+            return `<a href="#" data-email-link data-email-user="${escapeHtml(user || '')}" data-email-domain="${escapeHtml(domain || '')}" class="text-[#e6edf3] underline decoration-[#484f58] underline-offset-2 hover:text-[#10b981]">${escapeHtml(label)}</a>`;
+          }
+          return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" class="text-[#e6edf3] underline decoration-[#484f58] underline-offset-2 hover:text-[#10b981]">${escapeHtml(label)}</a>`;
+        });
         html = html.replace(/\*\*([^*]+)\*\*/g, '<strong class="text-[#e6edf3] font-semibold">$1</strong>');
         return html;
       };
