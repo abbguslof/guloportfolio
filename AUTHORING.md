@@ -50,7 +50,7 @@ title: "Title of your article"
 description: "A concise 1-2 sentence preview shown on cards and in search results."
 pubDate: 2026-10-08
 updatedDate: 2026-10-09 # Optional
-category: "tanke"        # Options: 'tanke' | 'guide' | 'anteckning'
+category: "thought"      # Options: 'thought' | 'guide' | 'note' | 'idea' (aliases: 'tanke' | 'anteckning' | 'idé')
 tags: ["Linux", "Chalmers", "C"]
 featured: false          # Set true to pin to homepage
 draft: false             # Set true to keep unpublished locally
@@ -124,16 +124,16 @@ The virtual terminal mounts every file in `src/content/downloads/` under `files/
 
 ## 4. Updating Live Telemetry and Status
 
-To update the status in the footer and in the terminal's `status` command:
+To update the terminal's `status` command:
 
 1. Open [`src/data/status.ts`](src/data/status.ts).
-2. Edit `currentStatus`:
+2. Edit the active status entry:
    - `activity`: current courses or training.
    - `focus`: technical areas of interest.
    - `homelab`: server uptime and container status.
    - `availability`: internship or project availability.
    - `lastUpdated`: today's date.
-3. The change appears without any markup edits.
+3. The change appears in the terminal without any markup edits.
 
 ## 5. Terminal Safety and New Commands
 
