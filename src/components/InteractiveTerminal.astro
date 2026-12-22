@@ -324,7 +324,6 @@ const dynamicFileSystemSv = {
             sessionStorage.removeItem('terminal_nav_scroll_y');
             sessionStorage.removeItem('navigated_via_cli');
             sessionStorage.removeItem('terminal_cat_hint_dismissed');
-            sessionStorage.removeItem('gulo_boot_intro_played');
             sessionStorage.removeItem('terminal_closed_by_user');
             sessionStorage.removeItem('terminal_opened_on_mobile');
           }
@@ -858,9 +857,28 @@ const dynamicFileSystemSv = {
     let bootScreen = document.getElementById('terminal-boot-screen');
     let bootTimers: any[] = [];
     let bootKeyHandler: ((e: KeyboardEvent) => void) | null = null;
+    let bootWheelHandler: ((e: WheelEvent) => void) | null = null;
+    let bootPointerHandler: ((e: Event) => void) | null = null;
+    let bootPointerTarget: HTMLElement | null = null;
     let bootStartTimeout: any = null;
     let bootTypewriterTimer: any = null;
     let bootDotsTimer: any = null;
+
+    function clearBootDismissListeners() {
+      if (bootKeyHandler) {
+        window.removeEventListener('keydown', bootKeyHandler, { capture: true } as any);
+        bootKeyHandler = null;
+      }
+      if (bootWheelHandler) {
+        window.removeEventListener('wheel', bootWheelHandler, { capture: true } as any);
+        bootWheelHandler = null;
+      }
+      if (bootPointerHandler && bootPointerTarget) {
+        bootPointerTarget.removeEventListener('pointerdown', bootPointerHandler, { capture: true } as any);
+        bootPointerHandler = null;
+        bootPointerTarget = null;
+      }
+    }
 
     function stopBootTypewriter() {
       if (bootStartTimeout) {
@@ -922,10 +940,7 @@ const dynamicFileSystemSv = {
 
     function dismissBootIntro(immediate = false) {
       clearBootTimers();
-      if (bootKeyHandler) {
-        window.removeEventListener('keydown', bootKeyHandler, { capture: true } as any);
-        bootKeyHandler = null;
-      }
+      clearBootDismissListeners();
 
       if (termBody) {
         termBody.style.visibility = 'visible';
@@ -994,10 +1009,7 @@ const dynamicFileSystemSv = {
 
       sessionStorage.setItem(BOOT_CONFIG.storageKey, 'true');
       clearBootTimers();
-      if (bootKeyHandler) {
-        window.removeEventListener('keydown', bootKeyHandler, { capture: true } as any);
-        bootKeyHandler = null;
-      }
+      clearBootDismissListeners();
 
       // Ensure input is blurred and empty during boot intro
       if (input) {
@@ -1044,6 +1056,36 @@ const dynamicFileSystemSv = {
         bootScreen.style.pointerEvents = 'auto';
         bootScreen.style.transition = 'none';
 
+        // Any key, click/tap, scroll or wheel interrupts the intro immediately.
+        bootKeyHandler = (e: KeyboardEvent) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+          if (input) input.value = '';
+          dismissBootIntro(true);
+        };
+        window.addEventListener('keydown', bootKeyHandler, { capture: true });
+
+        bootWheelHandler = () => dismissBootIntro(true);
+        window.addEventListener('wheel', bootWheelHandler, { capture: true, passive: true });
+
+        bootPointerTarget = termWindow;
+        bootPointerHandler = (e: Event) => {
+          e.preventDefault();
+          e.stopPropagation();
+          if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+          // Swallow the synthetic click so dismissing never activates the terminal underneath.
+          const swallowClick = (ev: MouseEvent) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            ev.stopImmediatePropagation();
+          };
+          window.addEventListener('click', swallowClick, { capture: true, once: true });
+          setTimeout(() => window.removeEventListener('click', swallowClick, { capture: true }), 400);
+          dismissBootIntro(true);
+        };
+        bootPointerTarget.addEventListener('pointerdown', bootPointerHandler, { capture: true });
+
         // Stage 1 (Kernel) -> Mini Pause -> Console Exit Animation -> Stage 2 (Centered Splash)
         const t1 = setTimeout(() => {
           if (!stageKernel) return;
@@ -1065,29 +1107,6 @@ const dynamicFileSystemSv = {
         const totalDuration = BOOT_CONFIG.timings.kernelHandoff + BOOT_CONFIG.timings.handoffAnimMs + BOOT_CONFIG.timings.splashDuration;
         const tDismiss = setTimeout(() => dismissBootIntro(false), totalDuration);
         bootTimers.push(tDismiss);
-
-        // Immediate skip on any user input (click anywhere or any keypress)
-        const tSkip = setTimeout(() => {
-          if (!bootScreen || !document.body.contains(bootScreen)) return;
-
-          bootScreen.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            dismissBootIntro(true);
-          }, { once: true });
-
-          bootKeyHandler = (e: KeyboardEvent) => {
-            if (['Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) return;
-            // Prevent keystroke from reaching the terminal input or performing default browser actions
-            e.preventDefault();
-            e.stopPropagation();
-            if (e.stopImmediatePropagation) e.stopImmediatePropagation();
-            if (input) input.value = '';
-            dismissBootIntro(true);
-          };
-          window.addEventListener('keydown', bootKeyHandler, { capture: true, once: true });
-        }, 10);
-        bootTimers.push(tSkip);
       }
       return true;
     }
