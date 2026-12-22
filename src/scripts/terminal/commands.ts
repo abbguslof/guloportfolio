@@ -33,9 +33,9 @@ export function getCommands(): Record<string, CommandFunction> {
       if (extra.length >= 2) {
         setPendingMessage(extra);
         return `
-<div class="msg-pending-prompt-card text-xs font-mono space-y-2 p-2.5 sm:p-3 rounded-lg bg-[#0d1117] border border-[#10b981]/50 my-1 shadow-md">
+<div class="msg-pending-prompt-card text-xs font-mono space-y-2 p-2.5 sm:p-3 rounded-md bg-[#0d1117] border border-[#10b981]/50 my-1">
   <div class="text-[#10b981] font-bold flex items-center gap-2">
-    <span></span>
+    <span class="text-[#8b949e]">[msg]</span>
     <span>${isSv ? 'HÄLSNING / MEDDELANDE UPPTÄCKT' : 'GREETING / MESSAGE DETECTED'}</span>
   </div>
   <p class="text-[#e6edf3] text-xs leading-relaxed">
@@ -44,15 +44,14 @@ export function getCommands(): Record<string, CommandFunction> {
   <div class="text-[#38bdf8] bg-[#161b22] p-2 rounded border border-[#30363d] italic break-words text-xs">
     "${ctx.escapeHtml(extra)}"
   </div>
-  <div class="text-[#8b949e] pt-1 flex items-center gap-x-2 gap-y-1.5 flex-wrap text-[11px] sm:text-xs leading-relaxed">
+  <div class="text-[#8b949e] pt-1 flex items-center gap-x-3 gap-y-1.5 flex-wrap text-xs leading-relaxed">
     <span class="inline-flex items-center flex-wrap gap-1">
       <span>${isSv ? 'Tryck' : 'Type'}</span>
-      <button type="button" class="btn-send-pending-msg text-[#10b981] hover:text-[#e6edf3] active:opacity-60 hover:underline font-bold cursor-pointer transition-all px-1.5 py-0.5 -my-0.5 rounded hover:bg-[#10b981]/15 active:scale-95 font-mono inline-flex items-center select-none touch-manipulation" title="${isSv ? 'Klicka för att skicka' : 'Click to send'}">${isSv ? '[j]' : '[y]'}</button>
+      <button type="button" class="btn-send-pending-msg text-[#10b981] hover:text-[#e6edf3] hover:underline font-bold cursor-pointer transition-all px-1.5 py-0.5 -my-0.5 rounded hover:bg-[#10b981]/15 font-mono inline-flex items-center select-none touch-manipulation" title="${isSv ? 'Klicka för att skicka' : 'Click to send'}">${isSv ? '[j]' : '[y]'}</button>
       <span>${isSv ? 'för att skicka' : 'to send'}</span>
     </span>
-    <span class="text-[#484f58] select-none">•</span>
     <span class="inline-flex items-center flex-wrap gap-1">
-      <button type="button" class="btn-cancel-pending-msg text-[#f85149] hover:text-[#e6edf3] active:opacity-60 hover:underline font-bold cursor-pointer transition-all px-1.5 py-0.5 -my-0.5 rounded hover:bg-[#f85149]/15 active:scale-95 font-mono inline-flex items-center select-none touch-manipulation" title="${isSv ? 'Klicka för att avbryta' : 'Click to cancel'}">[n]</button>
+      <button type="button" class="btn-cancel-pending-msg text-[#f85149] hover:text-[#e6edf3] hover:underline font-bold cursor-pointer transition-all px-1.5 py-0.5 -my-0.5 rounded hover:bg-[#f85149]/15 font-mono inline-flex items-center select-none touch-manipulation" title="${isSv ? 'Klicka för att avbryta' : 'Click to cancel'}">[n]</button>
       <span>${isSv ? 'för att avbryta' : 'to cancel'}</span>
     </span>
   </div>
@@ -787,13 +786,13 @@ ${ctx.escapeHtml(node.content)}
 
       if (mode === 'next' || mode === 'cycle') {
         window.dispatchEvent(new CustomEvent('cycle-bg-mode'));
-        const current = localStorage.getItem('site_bg_mode') || 'standard';
+        const current = localStorage.getItem('site_bg_mode_v2') || 'standard';
         return `<div class="text-[#10b981] font-mono">${ctx.lang === 'sv' ? 'Växlade till nästa bakgrundsstil:' : 'Switched to next background style:'} <span class="font-bold">${ctx.escapeHtml(current)}</span></div>`;
       }
 
       if (!mode || mode === 'toggle' || mode === 'hud' || mode === 'box') {
         window.dispatchEvent(new CustomEvent('toggle-bg-switcher'));
-        const current = localStorage.getItem('site_bg_mode') || 'standard';
+        const current = localStorage.getItem('site_bg_mode_v2') || 'standard';
         const isNowOpen = localStorage.getItem('site_bg_switcher_open') === 'true';
         return `
 <div class="space-y-1 font-mono text-xs">
@@ -835,10 +834,11 @@ ${ctx.escapeHtml(node.content)}
       setSiteLang('en');
       localStorage.setItem('site_lang', 'en');
 
-      // 2. Ambient background back to the default off
-      window.dispatchEvent(new CustomEvent('set-bg-mode', { detail: 'off' }));
+      // 2. Ambient background back to the default standard
+      window.dispatchEvent(new CustomEvent('set-bg-mode', { detail: 'standard' }));
       window.dispatchEvent(new CustomEvent('toggle-bg-switcher', { detail: { show: false } }));
       localStorage.removeItem('site_bg_mode');
+      localStorage.removeItem('site_bg_mode_v2');
       localStorage.removeItem('site_bg_switcher_open');
 
       // 3. Clear all dismissed notices and stored session preferences

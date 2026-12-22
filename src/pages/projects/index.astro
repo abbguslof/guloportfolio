@@ -1,5 +1,5 @@
 ---
-// src/pages/projects/index.astro - Fullständig Portfolio- & Projektöversikt
+// src/pages/projects/index.astro - Project overview
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import InteractiveTerminal from '../../components/InteractiveTerminal.astro';
@@ -18,13 +18,11 @@ const sortedProjects = await getGroupedProjects();
 >
   <Header />
 
-  <!-- Global terminal on subpages (opens on header button click) -->
   <InteractiveTerminal isSubpage={true} />
 
   <main id="main-content" tabindex="-1" class="w-full py-4 space-y-10 outline-none" style="--page-accent:#a78bfa;">
-    <!-- Breadcrumb & Top Header -->
     <div class="border-b border-[#30363d] pb-6">
-      <nav class="flex items-center gap-2 text-[11px] text-[#8b949e] mb-4" aria-label="Breadcrumb">
+      <nav class="flex items-center gap-2 text-xs text-[#8b949e] mb-4" aria-label="Breadcrumb">
         <a href="/" class="hover:text-[#e6edf3] transition-colors" data-i18n="projects_breadcrumb_home">Home</a>
         <span aria-hidden="true">/</span>
         <span class="text-[#e6edf3]" data-i18n="projects_breadcrumb_current">Projects</span>
@@ -33,64 +31,52 @@ const sortedProjects = await getGroupedProjects();
       <h1 class="text-2xl sm:text-3xl font-semibold text-[#e6edf3] tracking-tight">
         <span class="text-[#a78bfa] font-bold mr-1.5">#</span><span data-i18n="projects_title">Projects</span>
       </h1>
-      <p class="mt-1 max-w-[60ch] font-serif text-[18px] leading-relaxed text-[#b0bac4]" data-i18n="projects_subtitle">
+      <p class="mt-1.5 max-w-[60ch] font-serif text-lg leading-relaxed text-[#b0bac4]" data-i18n="projects_subtitle">
         Systems work, coursework, and things running at home.
       </p>
 
       <!-- Search & Filters Bar -->
-      <div class={sortedProjects.length > 0 ? "mt-5 sm:mt-6 pt-4 border-t border-[#30363d]/60 space-y-3.5 sm:space-y-4" : "hidden"}>
-        <!-- Live Search Bar -->
+      <div class={sortedProjects.length > 0 ? "mt-5 sm:mt-6 pt-5 border-t border-[#30363d]/70 space-y-4" : "hidden"}>
         <div class="relative">
-          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none gap-1.5 text-xs font-mono text-[#8b949e]">
-            <svg class="w-4 h-4 text-[#10b981] flex-shrink-0" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.5 4.5 0 1 0-9 0 4.5 4.5 0 0 0 9 0Z"></path>
-            </svg>
-            <span class="font-semibold text-[#8b949e]">grep:</span>
-          </div>
           <input 
             type="text" 
             id="project-search-input"
             data-i18n-placeholder="projects_search_placeholder"
-            placeholder="Search project name, tech, or category..." 
-            class="w-full bg-[#161b22] text-[#e6edf3] text-xs pl-[82px] sm:pl-20 pr-4 py-2 min-h-[38px] sm:min-h-auto rounded-lg border border-[#30363d] focus:outline-none focus:border-[#10b981] placeholder-[#8b949e]/60 font-mono transition-colors"
+            placeholder="Search projects"
+            class="w-full bg-[#161b22] text-[#e6edf3] text-sm px-3.5 py-2.5 min-h-[42px] rounded border border-[#30363d] placeholder-[#8b949e]/70 font-mono transition-colors"
           />
         </div>
 
-        <!-- Category Filter Tabs -->
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-xs font-mono">
-          <span class="text-[#8b949e] text-[11px] mr-1" data-i18n="projects_filter_label">Category:</span>
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+          <span class="text-[#8b949e]" data-i18n="projects_filter_label">Category</span>
           <button 
             type="button" 
-            class="proj-filter-btn active px-3 py-1.5 sm:py-1 min-h-[34px] sm:min-h-auto rounded bg-[#10b981] text-[#0d1117] font-semibold border border-[#10b981] transition-all cursor-pointer flex items-center shadow-sm"
+            class="proj-filter-btn px-3 py-1.5 min-h-[36px] rounded border border-[#30363d] bg-[#161b22] text-[#8b949e] hover:text-[#e6edf3] hover:border-[#484f58] transition-colors cursor-pointer whitespace-nowrap"
             data-category="all"
+            aria-pressed="true"
             data-i18n="projects_filter_all"
-          >
-            [All]
-          </button>
+          >[All]</button>
           <button 
             type="button" 
-            class="proj-filter-btn px-3 py-1.5 sm:py-1 min-h-[34px] sm:min-h-auto rounded bg-[#161b22] text-[#8b949e] border border-[#30363d] hover:text-[#e6edf3] hover:bg-[#1f242c] hover:border-[#484f58] transition-all cursor-pointer flex items-center"
+            class="proj-filter-btn px-3 py-1.5 min-h-[36px] rounded border border-[#30363d] bg-[#161b22] text-[#8b949e] hover:text-[#e6edf3] hover:border-[#484f58] transition-colors cursor-pointer whitespace-nowrap"
             data-category="school"
+            aria-pressed="false"
             data-i18n="projects_filter_school"
-          >
-            [Chalmers / School]
-          </button>
+          >[Chalmers / School]</button>
           <button 
             type="button" 
-            class="proj-filter-btn px-3 py-1.5 sm:py-1 min-h-[34px] sm:min-h-auto rounded bg-[#161b22] text-[#8b949e] border border-[#30363d] hover:text-[#e6edf3] hover:bg-[#1f242c] hover:border-[#484f58] transition-all cursor-pointer flex items-center"
+            class="proj-filter-btn px-3 py-1.5 min-h-[36px] rounded border border-[#30363d] bg-[#161b22] text-[#8b949e] hover:text-[#e6edf3] hover:border-[#484f58] transition-colors cursor-pointer whitespace-nowrap"
             data-category="minecraft"
+            aria-pressed="false"
             data-i18n="projects_filter_minecraft"
-          >
-            [Minecraft]
-          </button>
+          >[Minecraft]</button>
           <button 
             type="button" 
-            class="proj-filter-btn px-3 py-1.5 sm:py-1 min-h-[34px] sm:min-h-auto rounded bg-[#161b22] text-[#8b949e] border border-[#30363d] hover:text-[#e6edf3] hover:bg-[#1f242c] hover:border-[#484f58] transition-all cursor-pointer flex items-center"
+            class="proj-filter-btn px-3 py-1.5 min-h-[36px] rounded border border-[#30363d] bg-[#161b22] text-[#8b949e] hover:text-[#e6edf3] hover:border-[#484f58] transition-colors cursor-pointer whitespace-nowrap"
             data-category="homelab"
+            aria-pressed="false"
             data-i18n="projects_filter_homelab"
-          >
-            [Homelab / Linux]
-          </button>
+          >[Homelab / Linux]</button>
         </div>
       </div>
     </div>
@@ -125,24 +111,19 @@ const sortedProjects = await getGroupedProjects();
           ))}
         </div>
 
-        <div id="no-projects-msg" class="py-12 text-center text-xs font-mono text-[#8b949e] hidden" data-i18n="projects_no_match">
+        <div id="no-projects-msg" class="py-12 text-center text-sm text-[#8b949e] hidden" data-i18n="projects_no_match">
           No projects found matching the query.
         </div>
       </>
     ) : (
-      <div class="py-8 max-w-[60ch] space-y-2">
-        <p class="font-serif text-[17px] leading-relaxed text-[#b0bac4]" data-i18n="projects_empty_desc">No project write-ups yet. The writing archive has the work in progress.</p>
-        <p class="text-xs"><a href="/thoughts" class="text-[#8b949e] underline decoration-[#30363d] underline-offset-2 hover:text-[#e6edf3]" data-i18n="projects_empty_link">Read the writing</a></p>
+      <div class="py-6 max-w-[60ch] space-y-3">
+        <p class="font-serif text-lg leading-relaxed text-[#b0bac4]" data-i18n="projects_empty_desc">No project write-ups yet. The writing archive has the work in progress.</p>
+        <p class="text-xs"><a href="/thoughts" class="text-[#a78bfa] underline underline-offset-4 hover:text-[#e6edf3] transition-colors" data-i18n="projects_empty_link">Read the writing</a></p>
       </div>
     )}
 
-    <!-- Bottom return navigation -->
-    <div class="pt-8 border-t border-[#30363d] flex items-center justify-between text-xs font-mono text-[#8b949e]">
-      <a href="/" class="hover:text-[#10b981] transition-colors flex items-center gap-1.5">
-        <span>←</span>
-        <span data-i18n="projects_back_home">Back home</span>
-      </a>
-      <span class="select-none" aria-hidden="true">make</span>
+    <div class="pt-6 border-t border-[#30363d] flex items-center justify-between text-xs text-[#8b949e]">
+      <a href="/" class="hover:text-[#e6edf3] transition-colors whitespace-nowrap" data-i18n="projects_back_home">Back home</a>
     </div>
   </main>
 
@@ -151,11 +132,10 @@ const sortedProjects = await getGroupedProjects();
 
 <script>
   function initProjectFilters() {
-    const btns = document.querySelectorAll('.proj-filter-btn');
+    const btns = Array.from(document.querySelectorAll<HTMLButtonElement>('.proj-filter-btn'));
     const items = Array.from(document.querySelectorAll<HTMLElement>('.project-item'));
     const searchInput = document.getElementById('project-search-input') as HTMLInputElement | null;
     const noMsg = document.getElementById('no-projects-msg');
-    const countBadge = document.getElementById('project-count-badge');
 
     let currentCat = 'all';
     let searchQuery = '';
@@ -189,21 +169,12 @@ const sortedProjects = await getGroupedProjects();
       });
 
       if (noMsg) noMsg.classList.toggle('hidden', visibleCount > 0);
-      if (countBadge) countBadge.textContent = String(visibleCount);
     }
 
     btns.forEach((btn) => {
       btn.addEventListener('click', () => {
         currentCat = btn.getAttribute('data-category') || 'all';
-
-        btns.forEach((b) => {
-          b.classList.remove('bg-[#1b212a]', 'text-[#e6edf3]', 'font-semibold', 'border-[#10b981]');
-          b.classList.add('bg-[#161b22]', 'text-[#8b949e]', 'border-[#30363d]');
-        });
-
-        btn.classList.remove('bg-[#161b22]', 'text-[#8b949e]', 'border-[#30363d]');
-        btn.classList.add('bg-[#1b212a]', 'text-[#e6edf3]', 'font-semibold', 'border-[#10b981]');
-
+        btns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
         filterProjects();
       });
     });

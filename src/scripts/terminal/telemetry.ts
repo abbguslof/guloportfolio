@@ -49,7 +49,7 @@ export function getTerminalContext() {
   let background = 'standard';
   try {
     if (typeof localStorage !== 'undefined') {
-      background = localStorage.getItem('site_bg_mode') || 'standard';
+      background = localStorage.getItem('site_bg_mode_v2') || 'standard';
     }
   } catch {}
   return { page, background, sessionId: getSessionId() };

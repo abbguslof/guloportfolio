@@ -55,8 +55,8 @@ export function applySiteLang(lang: Lang): void {
   const btnSv = document.getElementById('btn-lang-sv');
 
   if (btnEn && btnSv) {
-    const active = 'lang-btn px-1 py-1 text-[10px] font-bold transition-colors cursor-pointer text-[#e6edf3]';
-    const inactive = 'lang-btn px-1 py-1 text-[10px] font-bold transition-colors cursor-pointer text-[#8b949e] hover:text-[#e6edf3]';
+    const active = 'lang-btn px-1 py-1 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap text-[#e6edf3]';
+    const inactive = 'lang-btn px-1 py-1 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap text-[#8b949e] hover:text-[#e6edf3]';
     btnEn.className = lang === 'en' ? active : inactive;
     btnSv.className = lang === 'sv' ? active : inactive;
   }

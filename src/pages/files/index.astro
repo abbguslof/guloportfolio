@@ -44,10 +44,9 @@ const categories = ['Alla', ...Array.from(new Set(downloads.map((d) => d.categor
   <!-- Global terminal container on subpages (starts hidden, opens via header) -->
   <InteractiveTerminal isSubpage={true} />
 
-  <main id="main-content" tabindex="-1" class="w-full py-4 space-y-8 font-mono outline-none" style="--page-accent:#38bdf8;">
-    <!-- Breadcrumb & Top Header -->
+  <main id="main-content" tabindex="-1" class="w-full py-4 space-y-8 outline-none" style="--page-accent:#38bdf8;">
     <div class="border-b border-[#30363d] pb-6">
-      <nav class="flex items-center gap-2 text-[11px] text-[#8b949e] mb-4" aria-label="Breadcrumb">
+      <nav class="flex items-center gap-2 text-xs text-[#8b949e] mb-4" aria-label="Breadcrumb">
         <a href="/" class="hover:text-[#e6edf3] transition-colors" data-i18n="files_breadcrumb_home">Home</a>
         <span aria-hidden="true">/</span>
         <span class="text-[#e6edf3]" data-i18n="files_breadcrumb_current">Files</span>
@@ -56,55 +55,42 @@ const categories = ['Alla', ...Array.from(new Set(downloads.map((d) => d.categor
       <h1 class="text-2xl sm:text-3xl font-semibold text-[#e6edf3] tracking-tight">
         <span class="text-[#38bdf8] font-bold mr-1.5">#</span><span data-i18n="files_title">Files</span>
       </h1>
-      <p class="mt-1 max-w-[60ch] font-serif text-[18px] leading-relaxed text-[#b0bac4]" data-i18n="files_subtitle">
+      <p class="mt-1.5 max-w-[60ch] font-serif text-lg leading-relaxed text-[#b0bac4]" data-i18n="files_subtitle">
         Scripts, configurations, and other things worth downloading.
       </p>
 
       <!-- Search & Filters Bar -->
-      <div class={downloads.length > 0 ? "mt-5 sm:mt-6 pt-4 border-t border-[#30363d]/60 space-y-3.5 sm:space-y-4" : "hidden"}>
-        <!-- Live Search Bar -->
+      <div class={downloads.length > 0 ? "mt-5 sm:mt-6 pt-5 border-t border-[#30363d]/70 space-y-4" : "hidden"}>
         <div class="relative">
-          <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none gap-1.5 text-xs font-mono text-[#8b949e]">
-            <svg class="w-4 h-4 text-[#10b981] flex-shrink-0" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-              <path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.5 4.5 0 1 0-9 0 4.5 4.5 0 0 0 9 0Z"></path>
-            </svg>
-            <span class="font-semibold text-[#8b949e]">grep:</span>
-          </div>
           <input 
             type="text" 
             id="file-search-input"
             data-i18n-placeholder="files_search_placeholder"
-            placeholder="Search filename, description, category, or tag..." 
-            class="w-full bg-[#161b22] text-[#e6edf3] text-xs pl-[82px] sm:pl-20 pr-4 py-2 min-h-[38px] sm:min-h-auto rounded-lg border border-[#30363d] focus:outline-none focus:border-[#10b981] placeholder-[#8b949e]/60 font-mono transition-colors"
+            placeholder="Search files"
+            class="w-full bg-[#161b22] text-[#e6edf3] text-sm px-3.5 py-2.5 min-h-[42px] rounded border border-[#30363d] placeholder-[#8b949e]/70 font-mono transition-colors"
           />
         </div>
 
-        <!-- Controls: Category Filter & Sorting -->
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 text-xs">
-          <!-- Categories -->
-          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2" id="file-categories">
-            <span class="text-[#8b949e] text-[11px] mr-1" data-i18n="files_filter_category">Category:</span>
+          <div class="flex flex-wrap items-center gap-2" id="file-categories">
+            <span class="text-[#8b949e] mr-1" data-i18n="files_filter_category">Category:</span>
             {categories.map((cat, i) => (
               <button 
                 type="button" 
-                class={`file-cat-btn px-3 py-1.5 sm:py-1 min-h-[34px] sm:min-h-auto rounded border transition-all cursor-pointer flex items-center ${
-                  i === 0 
-                    ? 'active bg-[#1b212a] text-[#e6edf3] font-semibold border-[#10b981] shadow-sm'
-                    : 'bg-[#161b22] text-[#8b949e] border-[#30363d] hover:text-[#e6edf3] hover:bg-[#1f242c] hover:border-[#484f58]'
-                }`}
+                class="file-cat-btn px-3 py-1.5 min-h-[36px] rounded border border-[#30363d] bg-[#161b22] text-[#8b949e] hover:text-[#e6edf3] hover:border-[#484f58] transition-colors cursor-pointer whitespace-nowrap"
                 data-cat={i === 0 ? 'all' : cat.toLowerCase()}
+                aria-pressed={i === 0 ? 'true' : 'false'}
               >
                 {i === 0 ? <span data-i18n="files_filter_all">{cat === 'Alla' ? 'All' : cat}</span> : `[${cat}]`}
               </button>
             ))}
           </div>
 
-          <!-- Sorting -->
           <div class="flex items-center gap-2 self-start sm:self-auto">
-            <span class="text-[#8b949e] text-[11px]" data-i18n="files_sort_label">Sort:</span>
+            <span class="text-[#8b949e]" data-i18n="files_sort_label">Sort:</span>
             <select 
               id="file-sort-select" 
-              class="bg-[#161b22] text-[#e6edf3] text-xs px-3 py-1.5 sm:py-1 min-h-[34px] sm:min-h-auto rounded border border-[#30363d] hover:border-[#484f58] focus:outline-none focus:border-[#10b981] cursor-pointer font-mono transition-colors"
+              class="bg-[#161b22] text-[#e6edf3] text-xs px-3 py-1.5 min-h-[36px] rounded border border-[#30363d] hover:border-[#484f58] cursor-pointer font-mono transition-colors"
             >
               <option value="newest" data-i18n="files_sort_newest">Recently updated</option>
               <option value="name" data-i18n="files_sort_name_asc">Name (A-Z)</option>
@@ -128,7 +114,7 @@ const categories = ['Alla', ...Array.from(new Set(downloads.map((d) => d.categor
 
         return (
           <article 
-            class="file-card rounded-lg bg-[#161b22] border border-[#30363d] hover:border-[#38bdf8]/60 transition-all overflow-hidden"
+            class="file-card rounded-md bg-[#161b22] border border-[#30363d] hover:border-[#38bdf8]/60 transition-colors overflow-hidden"
             data-category={item.category.toLowerCase()}
             data-name={item.name.toLowerCase()}
             data-filename={item.filename.toLowerCase()}
@@ -148,74 +134,70 @@ const categories = ['Alla', ...Array.from(new Set(downloads.map((d) => d.categor
             >
               <div class="space-y-2 flex-1 min-w-0">
                 <div class="flex items-center flex-wrap gap-2">
-                  <span class="text-[11px] font-bold text-[#10b981] px-1.5 py-0.5 rounded bg-[#0d1117] border border-[#10b981]/40">
+                  <span class="text-xs font-medium text-[#10b981]">
                     [{item.category}]
                   </span>
-                  <span class="text-sm sm:text-base font-semibold text-[#e6edf3] group-hover:text-[#38bdf8] transition-colors">
+                  <span class="text-base font-semibold text-[#e6edf3]">
                     {item.name}
                   </span>
                   <span class="text-xs text-[#8b949e]">({item.filename})</span>
                 </div>
 
-                <p class="text-xs sm:text-sm text-[#8b949e] leading-relaxed">
+                <p class="text-sm text-[#b0bac4] leading-relaxed">
                   {item.description}
                 </p>
 
                 <!-- Metadata Row -->
-                <div class="flex flex-wrap items-center gap-2.5 sm:gap-3 pt-1 text-[11px] text-[#8b949e]">
-                  <span><span data-i18n="files_size_label">Size:</span> <strong class="text-[#e6edf3]">{item.size}</strong></span>
-                  <span>•</span>
-                  <span><span data-i18n="files_updated_label">Updated:</span> <strong class="text-[#e6edf3]">{item.updatedAt}</strong></span>
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-xs text-[#8b949e]">
+                  <span><span data-i18n="files_size_label">Size:</span> <strong class="text-[#e6edf3] font-medium">{item.size}</strong></span>
+                  <span><span data-i18n="files_updated_label">Updated:</span> <strong class="text-[#e6edf3] font-medium">{item.updatedAt}</strong></span>
                   {item.tags && item.tags.length > 0 && (
-                    <>
-                      <span>•</span>
-                      <div class="flex items-center gap-1.5 flex-wrap">
-                        {item.tags.map((t) => (
-                          <span class="text-[10px] px-1 rounded bg-[#0d1117] border border-[#30363d] text-[#8b949e]">
-                            #{t}
-                          </span>
-                        ))}
-                      </div>
-                    </>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      {item.tags.map((t) => (
+                        <span class="text-xs text-[#8b949e]">
+                          #{t}
+                        </span>
+                      ))}
+                    </div>
                   )}
                 </div>
               </div>
 
-              <!-- Action buttons: side-by-side on mobile, stacked on desktop -->
+              <!-- Action buttons -->
               <div class="flex items-center sm:flex-col gap-2 w-full sm:w-auto shrink-0 mt-1 sm:mt-0">
                 <a 
                   href={item.fileUrl}
                   download={item.filename}
-                  class="file-download-btn flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded bg-[#0d1117] border border-[#30363d] text-xs font-mono font-medium text-[#10b981] hover:bg-[#10b981] hover:text-[#0d1117] hover:border-[#10b981] active:scale-95 transition-all cursor-pointer min-h-[38px] sm:min-h-auto sm:min-w-[110px]"
+                  class="file-download-btn flex-1 sm:flex-none inline-flex items-center justify-center px-3 py-2 sm:py-1.5 rounded bg-[#0d1117] border border-[#30363d] text-xs font-mono font-medium text-[#10b981] hover:bg-[#10b981] hover:text-[#0d1117] hover:border-[#10b981] transition-colors cursor-pointer min-h-[38px] sm:min-h-auto sm:min-w-[110px] whitespace-nowrap"
                   title={`Download ${item.filename}`}
                 >
-                  <span data-i18n="files_download_btn_text">[Download ↓]</span>
+                  <span data-i18n="files_download_btn_text">Download</span>
                 </a>
                 
                 <button 
                   type="button" 
-                  class="file-expand-toggle flex-1 sm:flex-none inline-flex items-center justify-center gap-1 px-3 py-2 sm:py-1.5 rounded bg-[#161b22] border border-[#30363d] text-xs text-[#8b949e] hover:text-[#e6edf3] hover:bg-[#1f242c] hover:border-[#484f58] active:scale-95 transition-all cursor-pointer min-h-[38px] sm:min-h-auto sm:min-w-[110px]"
+                  class="file-expand-toggle flex-1 sm:flex-none inline-flex items-center justify-center px-3 py-2 sm:py-1.5 rounded bg-[#161b22] border border-[#30363d] text-xs text-[#8b949e] hover:text-[#e6edf3] hover:bg-[#1f242c] hover:border-[#484f58] transition-colors cursor-pointer min-h-[38px] sm:min-h-auto sm:min-w-[110px] whitespace-nowrap"
                   aria-expanded="false"
                 >
-                  <span class="toggle-text" data-i18n="files_info_expand">[More info ▼]</span>
+                  <span class="toggle-text" data-i18n="files_info_expand">More info</span>
                 </button>
               </div>
             </div>
 
             <!-- Expandable Information Drawer -->
-            <div class="file-drawer hidden px-3.5 sm:px-5 pb-5 pt-3 border-t border-[#30363d]/60 bg-[#0d1117]/80 space-y-4 text-xs">
+            <div class="file-drawer hidden px-3.5 sm:px-5 pb-5 pt-3 border-t border-[#30363d]/60 bg-[#0d1117] space-y-4 text-xs">
               <!-- Usage command / guide -->
               {item.usage && (
                 <div class="space-y-1.5">
-                  <div class="text-[11px] text-[#38bdf8] font-semibold flex items-center justify-between">
+                  <div class="text-xs text-[#38bdf8] font-medium flex items-center justify-between gap-2">
                     <span data-i18n="files_quick_guide_title">Quick Guide / How to run:</span>
-                    <span class="text-[10px] text-[#8b949e]" data-i18n="files_terminal_cmd">Terminal command</span>
+                    <span class="text-[#8b949e]" data-i18n="files_terminal_cmd">Terminal command</span>
                   </div>
-                  <div class="p-2.5 rounded bg-[#0d1117] border border-[#30363d] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
+                  <div class="p-2.5 rounded bg-[#161b22] border border-[#30363d] flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-3">
                     <code class="text-[#10b981] text-xs break-all sm:break-normal overflow-x-auto">{item.usage}</code>
                     <button 
                       type="button" 
-                      class="copy-cmd-btn self-start sm:self-auto shrink-0 px-2.5 py-1 min-h-[30px] sm:min-h-auto rounded bg-[#161b22] border border-[#30363d] text-[11px] sm:text-[10px] text-[#8b949e] hover:text-[#e6edf3] hover:bg-[#1f242c] hover:border-[#10b981] active:scale-95 transition-colors cursor-pointer"
+                      class="copy-cmd-btn self-start sm:self-auto shrink-0 px-2.5 py-1 min-h-[32px] rounded bg-[#161b22] border border-[#30363d] text-xs text-[#8b949e] hover:text-[#e6edf3] hover:border-[#10b981] transition-colors cursor-pointer whitespace-nowrap"
                       data-cmd={item.usage}
                       title="Copy command"
                     >
@@ -229,7 +211,7 @@ const categories = ['Alla', ...Array.from(new Set(downloads.map((d) => d.categor
               <!-- Referenced in Projects & Thoughts -->
               <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
                 <div>
-                  <span class="text-[11px] text-[#a78bfa] font-semibold block mb-1" data-i18n="files_ref_projects">
+                  <span class="text-xs text-[#a78bfa] font-medium block mb-1" data-i18n="files_ref_projects">
                     Referenced in projects:
                   </span>
                   {itemRelatedProjects.length > 0 ? (
@@ -238,23 +220,22 @@ const categories = ['Alla', ...Array.from(new Set(downloads.map((d) => d.categor
                         <li>
                           <a 
                             href={`/projects/${p?.slug}`} 
-                            class="text-[#e6edf3] hover:text-[#38bdf8] hover:underline flex items-center gap-1.5"
+                            class="text-[#e6edf3] hover:text-[#10b981] hover:underline flex items-center gap-1.5"
                           >
-                            <span class="text-[#a78bfa]">#</span>
+                            <span class="text-[#8b949e]">#</span>
                             <span class="lang-en-only">{p?.titleEn}</span>
                             <span class="lang-sv-only">{p?.titleSv}</span>
-                            <span class="text-[10px] text-[#8b949e]">→</span>
                           </a>
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    <span class="text-[#8b949e] text-[11px]" data-i18n="files_standalone">Standalone resource.</span>
+                    <span class="text-[#8b949e] text-xs" data-i18n="files_standalone">Standalone resource.</span>
                   )}
                 </div>
 
                 <div>
-                  <span class="text-[11px] text-[#f59e0b] font-semibold block mb-1" data-i18n="files_ref_thoughts">
+                  <span class="text-xs text-[#f59e0b] font-medium block mb-1" data-i18n="files_ref_thoughts">
                     Referenced in notes / blog:
                   </span>
                   {itemRelatedThoughts.length > 0 ? (
@@ -263,33 +244,32 @@ const categories = ['Alla', ...Array.from(new Set(downloads.map((d) => d.categor
                         <li>
                           <a 
                             href={`/thoughts/${t?.slug}`} 
-                            class="text-[#e6edf3] hover:text-[#38bdf8] hover:underline flex items-center gap-1.5"
+                            class="text-[#e6edf3] hover:text-[#10b981] hover:underline flex items-center gap-1.5"
                           >
-                            <span class="text-[#f59e0b]">#</span>
+                            <span class="text-[#8b949e]">#</span>
                             <span>{t?.title}</span>
-                            <span class="text-[10px] text-[#8b949e]">→</span>
                           </a>
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    <span class="text-[#8b949e] text-[11px]" data-i18n="files_no_linked_thoughts">No linked articles yet.</span>
+                    <span class="text-[#8b949e] text-xs" data-i18n="files_no_linked_thoughts">No linked articles yet.</span>
                   )}
                 </div>
               </div>
 
               <!-- Integrity Checksum -->
               {item.checksum && (
-                <div class="pt-2 border-t border-[#30363d]/40 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                  <div class="flex items-center gap-2">
+                <div class="pt-2 border-t border-[#30363d]/40 flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <div class="flex items-center gap-2 min-w-0">
                     <span class="text-[#8b949e]" data-i18n="files_checksum_label">Integrity check (SHA-256):</span>
-                    <code class="text-[#e6edf3] px-1.5 py-0.5 rounded bg-[#0d1117] border border-[#30363d]">
+                    <code class="text-[#e6edf3] px-1.5 py-0.5 rounded bg-[#0d1117] border border-[#30363d] break-all">
                       {item.checksum}
                     </code>
                   </div>
                   <button 
                     type="button" 
-                    class="sha-copy-btn px-2 py-0.5 rounded bg-[#161b22] border border-[#30363d] text-[10px] text-[#8b949e] hover:text-[#10b981] hover:border-[#10b981] transition-colors cursor-pointer"
+                    class="sha-copy-btn px-2.5 py-1 rounded bg-[#161b22] border border-[#30363d] text-xs text-[#8b949e] hover:text-[#10b981] hover:border-[#10b981] transition-colors cursor-pointer whitespace-nowrap"
                     data-sha={item.checksum}
                   >
                     <span data-i18n="files_copy_hash">Copy hash</span>
@@ -302,23 +282,19 @@ const categories = ['Alla', ...Array.from(new Set(downloads.map((d) => d.categor
         );
       })}
 
-      <div id="no-files-msg" class="py-12 text-center text-xs text-[#8b949e] hidden" data-i18n="files_no_match">
+      <div id="no-files-msg" class="py-12 text-center text-sm text-[#8b949e] hidden" data-i18n="files_no_match">
         No files match your search or filter.
       </div>
     </div>
     ) : (
-      <div class="py-8 max-w-[60ch]">
-        <p class="font-serif text-[17px] leading-relaxed text-[#b0bac4]" data-i18n="files_empty_desc">Nothing published for download yet.</p>
+      <div class="py-6 max-w-[60ch]">
+        <p class="font-serif text-lg leading-relaxed text-[#b0bac4]" data-i18n="files_empty_desc">Nothing published for download yet.</p>
       </div>
     )}
 
     <!-- Return Nav -->
-    <div class="pt-8 border-t border-[#30363d] flex items-center justify-between text-xs text-[#8b949e]">
-      <a href="/" class="hover:text-[#e6edf3] transition-colors flex items-center gap-1.5">
-        <span>←</span>
-        <span data-i18n="projects_back_home">Back home</span>
-      </a>
-      <span class="select-none font-mono" aria-hidden="true">ls -la</span>
+    <div class="pt-6 border-t border-[#30363d] flex items-center justify-between text-xs text-[#8b949e]">
+      <a href="/" class="hover:text-[#e6edf3] transition-colors whitespace-nowrap" data-i18n="projects_back_home">Back home</a>
     </div>
   </main>
 
@@ -394,15 +370,7 @@ const categories = ['Alla', ...Array.from(new Set(downloads.map((d) => d.categor
     catBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         currentCat = btn.getAttribute('data-cat') || 'all';
-
-        catBtns.forEach((b) => {
-          b.classList.remove('bg-[#1b212a]', 'text-[#e6edf3]', 'font-semibold', 'border-[#10b981]', 'shadow-sm');
-          b.classList.add('bg-[#161b22]', 'text-[#8b949e]', 'border-[#30363d]', 'hover:text-[#e6edf3]', 'hover:bg-[#1f242c]', 'hover:border-[#484f58]');
-        });
-
-        btn.classList.remove('bg-[#161b22]', 'text-[#8b949e]', 'border-[#30363d]', 'hover:text-[#e6edf3]', 'hover:bg-[#1f242c]', 'hover:border-[#484f58]');
-        btn.classList.add('bg-[#1b212a]', 'text-[#e6edf3]', 'font-semibold', 'border-[#10b981]', 'shadow-sm');
-
+        catBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
         filterAndSort();
       });
     });
@@ -430,11 +398,9 @@ const categories = ['Alla', ...Array.from(new Set(downloads.map((d) => d.categor
       header?.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
       if (textSpan) {
         const isSv = (document.documentElement.lang || '').startsWith('sv');
-        if (isHidden) {
-          textSpan.textContent = isSv ? '[Dölj info ▲]' : '[Hide info ▲]';
-        } else {
-          textSpan.textContent = isSv ? '[Mer info ▼]' : '[More info ▼]';
-        }
+        textSpan.textContent = isHidden
+          ? (isSv ? 'Mindre info' : 'Less info')
+          : (isSv ? 'Mer info' : 'More info');
       }
     }
 
@@ -447,9 +413,9 @@ const categories = ['Alla', ...Array.from(new Set(downloads.map((d) => d.categor
         const textSpan = card.querySelector('.toggle-text');
         if (drawer && textSpan) {
           const isOpen = !drawer.classList.contains('hidden');
-          textSpan.textContent = isOpen 
-            ? (isSv ? '[Dölj info ▲]' : '[Hide info ▲]') 
-            : (isSv ? '[Mer info ▼]' : '[More info ▼]');
+          textSpan.textContent = isOpen
+            ? (isSv ? 'Mindre info' : 'Less info')
+            : (isSv ? 'Mer info' : 'More info');
         }
       });
     });

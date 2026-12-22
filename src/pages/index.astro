@@ -21,14 +21,14 @@ const latestThoughts = sortedThoughts.slice(0, 5);
 ---
 
 <Layout
-  titleEn="Gustav Löfqvist"
-  titleSv="Gustav Löfqvist"
+  titleEn="Gustav Löfqvist — CS at Chalmers, swimming, homelab"
+  titleSv="Gustav Löfqvist — Datateknik på Chalmers, simning, homelab"
   descriptionEn="Gustav Löfqvist studies computer science at Chalmers, swims sprint freestyle, and runs a homelab in Gothenburg."
   descriptionSv="Gustav Löfqvist läser datateknik på Chalmers, simmar sprint och driver ett homelab i Göteborg."
 >
   <Header />
 
-  <main id="main-content" tabindex="-1" class="w-full space-y-12 sm:space-y-16 outline-none">
+  <main id="main-content" tabindex="-1" class="w-full space-y-10 sm:space-y-14 outline-none">
     <InteractiveTerminal isSubpage={false} />
 
     {displayProjects.length > 0 && (
@@ -79,12 +79,12 @@ const latestThoughts = sortedThoughts.slice(0, 5);
         </a>
       </div>
 
-      <p class="lang-sv-only mb-3 text-[11px] text-[#8b949e]" data-i18n="thoughts_archive_lang_note">
+      <p class="lang-sv-only mb-3 text-xs text-[#8b949e]" data-i18n="thoughts_archive_lang_note">
         (Texterna publiceras på engelska)
       </p>
 
       {latestThoughts.length > 0 ? (
-        <div class="border-y border-[#30363d] divide-y divide-[#30363d]/60">
+        <div class="border-y border-[#30363d] divide-y divide-[#30363d]/70">
           {latestThoughts.map((post) => (
             <ThoughtRow
               title={post.data.title}

@@ -30,10 +30,10 @@
 <aside 
   id="bg-style-switcher" 
   style="display: none;"
-  class="fixed bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] right-2 sm:right-4 z-40 max-w-[calc(100vw-1rem)] flex-wrap justify-end sm:justify-start items-center gap-1 p-1 rounded-lg bg-[#161b22]/95 border border-[#30363d] backdrop-blur-md text-[11px] font-mono shadow-xl select-none transition-all duration-300"
+  class="fixed bottom-[calc(0.75rem+env(safe-area-inset-bottom,0px))] right-2 sm:right-4 z-40 max-w-[calc(100vw-1rem)] flex-wrap justify-end sm:justify-start items-center gap-1 p-1 rounded-md bg-[#161b22] border border-[#30363d] text-xs font-mono select-none transition-all duration-300"
   aria-label="Background style picker"
 >
-  <span class="text-[#8b949e] pl-1.5 pr-1 hidden lg:inline text-[10px] font-bold uppercase tracking-wider">BG:</span>
+  <span class="text-[#8b949e] pl-1.5 pr-1 hidden lg:inline text-xs font-bold uppercase tracking-wider">BG:</span>
   <button type="button" data-bg="standard" class="bg-mode-btn px-2 py-1 sm:py-0.5 rounded transition-all cursor-pointer text-[#8b949e] hover:text-[#e6edf3] hover:bg-[#1f242c]" title="Ursprunglig mjuk topo (Standard)">
     Standard
   </button>
@@ -62,7 +62,7 @@
   <button 
     type="button" 
     id="bg-close-btn" 
-    class="text-[#8b949e] hover:text-[#f85149] hover:bg-[#1f242c]/50 px-2 py-1 sm:py-0.5 rounded transition-colors ml-0.5 cursor-pointer font-bold text-xs" 
+    class="text-[#8b949e] hover:text-[#f85149] hover:bg-[#1f242c]/50 px-2 py-1 sm:py-0.5 rounded transition-colors ml-0.5 cursor-pointer font-bold text-xs"
     title="Stäng (skriv 'bg' i terminalen för att öppna igen)"
     aria-label="Close background picker"
   >
@@ -177,9 +177,11 @@
       }
     };
 
-    // Standard mode is the default
-    let savedMode = localStorage.getItem('site_bg_mode') as BgMode | null;
-    let currentMode: BgMode = (savedMode && ALL_MODES.includes(savedMode)) ? savedMode : 'off';
+    // Standard mode is the default. Versioned key so older implicit "off" defaults
+    // do not hide the background for returning visitors.
+    const BG_STORAGE_KEY = 'site_bg_mode_v2';
+    let savedMode = localStorage.getItem(BG_STORAGE_KEY) as BgMode | null;
+    let currentMode: BgMode = (savedMode && ALL_MODES.includes(savedMode)) ? savedMode : 'standard';
 
     // -------------------------------------------------------------
     // OUR ORIGINAL TOPO (Smooth topographic contour elevation waves)
@@ -251,7 +253,7 @@
       stdCanvas.height = targetH;
       stdCtx.setTransform(stdDpr, 0, 0, stdDpr, 0, 0);
 
-      if (currentMode === 'standard') {
+      if (currentMode === 'standard' && !motionQuery.matches) {
         renderStandardTopo(0);
       }
     }
@@ -261,40 +263,30 @@
       const vignette = document.getElementById('bg-vignette-overlay');
       if (!container) return;
 
-      // 1. Handle Standard Canvas (our original Topo)
-      if (mode === 'standard') {
-        const oldLayer = document.getElementById('active-aifx-layer');
-        if (oldLayer) oldLayer.remove();
-
-        if (stdCanvas) {
-          stdCanvas.style.display = 'block';
-          stdCanvas.style.opacity = '0.65';
-        }
-        if (stdRafId) cancelAnimationFrame(stdRafId);
-        if (motionQuery.matches) {
-          renderStandardTopo(0);
-        } else {
-          stdRafId = requestAnimationFrame(stdLoop);
-        }
-        return;
-      }
-
-      // Stop standard canvas loop if switching away
+      // Stop any running standard canvas loop and remove previous WebGL layer
       if (stdRafId) {
         cancelAnimationFrame(stdRafId);
         stdRafId = null;
       }
-      if (stdCanvas && stdCtx) {
-        stdCanvas.style.display = 'none';
-        stdCtx.clearRect(0, 0, stdWidth, stdHeight);
-      }
-
-      // Remove previous WebGL layer cleanly
       const oldLayer = document.getElementById('active-aifx-layer');
       if (oldLayer) oldLayer.remove();
 
-      // 2. Handle Off or Reduced Motion
+      // Off, or reduced motion: no background animation at all
       if (mode === 'off' || motionQuery.matches) {
+        if (stdCanvas && stdCtx) {
+          stdCanvas.style.display = 'none';
+          stdCtx.clearRect(0, 0, stdWidth, stdHeight);
+        }
+        return;
+      }
+
+      // 1. Standard Canvas (smooth topographic contour waves)
+      if (mode === 'standard') {
+        if (stdCanvas) {
+          stdCanvas.style.display = 'block';
+          stdCanvas.style.opacity = '0.65';
+        }
+        stdRafId = requestAnimationFrame(stdLoop);
         return;
       }
 
@@ -326,9 +318,9 @@
       }
     }
 
-    function setMode(mode: BgMode) {
+    function setMode(mode: BgMode, persist = true) {
       currentMode = mode;
-      localStorage.setItem('site_bg_mode', mode);
+      if (persist) localStorage.setItem(BG_STORAGE_KEY, mode);
 
       // Update switcher buttons UI
       buttons.forEach((btn) => {
@@ -338,9 +330,8 @@
         btn.classList.toggle('border-[#10b981]/50', isActive);
         btn.classList.toggle('text-[#10b981]', isActive);
         btn.classList.toggle('font-bold', isActive);
-        btn.classList.toggle('shadow-sm', isActive);
         if (!isActive) {
-          btn.classList.remove('bg-[#0d1117]', 'border', 'border-[#10b981]/50', 'text-[#10b981]', 'font-bold', 'shadow-sm');
+          btn.classList.remove('bg-[#0d1117]', 'border', 'border-[#10b981]/50', 'text-[#10b981]', 'font-bold');
           btn.classList.add('text-[#8b949e]');
         }
       });
@@ -422,7 +413,7 @@
 
     // Initial setup
     resizeStdCanvas();
-    setMode(currentMode);
+    setMode(currentMode, false);
 
     if (localStorage.getItem('site_bg_switcher_open') === 'true') {
       toggleSwitcher(true);

@@ -166,10 +166,11 @@ For schema details and writing guidelines, read [AUTHORING.md](AUTHORING.md).
 - **Boot intro**: a 23-line dmesg cascade into a boot splash, followed by a typewriter line ("launching terminal" / "startar terminalen"). It follows reduced-motion settings, skips on any keypress or click, and replays with `reboot` or `reset`.
 - **Open Graph and icons**: a 1200x630 card at `/images/og-card.png`, `og:*` and `twitter:card="summary_large_image"` metadata, an SVG favicon with `.ico` and PNG fallbacks, an Apple touch icon, and a PWA manifest.
 - **Overleaf PDFs**: thoughts and projects accept optional `pdfUrl` and `pdfName` fields. The slug page then shows a download button next to the word count and tags, and `wget` and tab completion pick the file up.
-- **Ambient background** (`src/components/AmbientBackground.astro`): off by default. `bg standard` starts the canvas contour waves; `topo`, `dither`, `ascii`, `dots`, `pixel`, and `shimmer` select WebGL effects. Animation pauses when the tab is hidden.
-- **Writing archive**: category and tag filters sync to the URL (`?category=guide`, `?tag=wellbeing`), and the chips link into the filtered list. Article links, inline code, and the copy button use the post category colour.
+- **Ambient background** (`src/components/AmbientBackground.astro`): the standard canvas contour waves are on by default. `bg standard` selects them again; `topo`, `dither`, `ascii`, `dots`, `pixel`, and `shimmer` select WebGL effects, and `bg off` turns the background off. Animation pauses when the tab is hidden and is fully off under `prefers-reduced-motion`.
+- **Homepage**: opens on the readable About card so visitors get the bio and links first. The full terminal and boot sequence launch when the terminal is opened, then stay available from the header toggle.
+- **Writing archive**: category and tag filters sync to the URL (`?category=guide`, `?tag=wellbeing`), and the chips link into the filtered list. Each category keeps its own accent colour across labels, rules, filters, article links, inline code, and the copy button.
 - **Footer** (`src/components/Footer.astro`): Gothenburg time, navigation, contact links, an `about` shortcut, and the build date.
-- **Navigation**: the header underline fades on hover and fills with the page colour when active. Page content fades in on navigation.
+- **Navigation**: the header underline slides and fades on hover and fills with the page colour when active. The header stays solid on scroll.
 - **Keyboard navigation** (`src/scripts/keyboard-nav.ts`): skip link, roving Tab and Shift+Tab, arrow keys for the header, writing filters, tags, cards, and file lists, plus focus handling after filtering and after hiding or restoring the About card.
 
 ## Repository Structure

@@ -50,8 +50,8 @@ const allTags = Array.from(
   <InteractiveTerminal isSubpage={true} />
 
   <main id="main-content" tabindex="-1" class="w-full py-4 space-y-8 outline-none" style="--page-accent:#f59e0b;">
-    <div class="pb-5 border-b border-[#30363d]">
-      <nav class="flex items-center gap-2 text-[11px] text-[#8b949e] mb-4" aria-label="Breadcrumb">
+    <div class="pb-6 border-b border-[#30363d]">
+      <nav class="flex items-center gap-2 text-xs text-[#8b949e] mb-4" aria-label="Breadcrumb">
         <a href="/" class="hover:text-[#e6edf3] transition-colors" data-i18n="thoughts_breadcrumb_home">Home</a>
         <span aria-hidden="true">/</span>
         <span class="text-[#e6edf3]" data-i18n="thoughts_breadcrumb_current">Writing</span>
@@ -60,10 +60,10 @@ const allTags = Array.from(
       <h1 class="text-2xl sm:text-3xl font-semibold text-[#e6edf3] tracking-tight">
         <span class="text-[#f59e0b] font-bold mr-1.5">#</span><span data-i18n="thoughts_title">Writing</span>
       </h1>
-      <p class="mt-1 max-w-[60ch] font-serif text-[18px] leading-relaxed text-[#b0bac4]" data-i18n="thoughts_subtitle">
+      <p class="mt-1.5 max-w-[60ch] font-serif text-lg leading-relaxed text-[#b0bac4]" data-i18n="thoughts_subtitle">
         Notes on systems, hardware, Linux, and the things I take apart.
       </p>
-      <p class="lang-sv-only mt-2 text-[11px] text-[#8b949e]" data-i18n="thoughts_archive_lang_note">
+      <p class="lang-sv-only mt-2 text-xs text-[#8b949e]" data-i18n="thoughts_archive_lang_note">
         (Articles and notes are published in English)
       </p>
     </div>
@@ -73,18 +73,18 @@ const allTags = Array.from(
         {activeCategories.map((cat) => (
           <button
             type="button"
-            class={`cat-toggle-card ${cat.className} px-2.5 py-1.5 min-h-[32px] rounded border border-[#30363d] bg-[#161b22] text-[11px] cursor-pointer transition-colors select-none`}
+            class={`cat-toggle-card ${cat.className} inline-flex items-center gap-2 px-3 py-1.5 min-h-[36px] rounded border border-[#30363d] bg-[#161b22] text-xs cursor-pointer transition-colors select-none whitespace-nowrap`}
             data-cat={cat.key}
             aria-pressed="false"
           >
-            <span class="font-semibold cat-label" data-i18n={cat.labelKey}>{cat.label}</span>
-            <span class="ml-1.5 text-[#8b949e]">{counts[cat.key]}</span>
+            <span class="font-medium cat-label" data-i18n={cat.labelKey}>{cat.label}</span>
+            <span class="text-[#8b949e]">{counts[cat.key]}</span>
           </button>
         ))}
         <button
           type="button"
           id="btn-reset-categories"
-          class="hidden text-[11px] text-[#8b949e] hover:text-[#e6edf3] transition-colors px-1 py-1 cursor-pointer"
+          class="hidden text-xs text-[#8b949e] hover:text-[#e6edf3] transition-colors px-1 py-1 cursor-pointer whitespace-nowrap"
           data-i18n="thoughts_reset_filter"
         >
           Show all
@@ -93,24 +93,21 @@ const allTags = Array.from(
 
       <label class="relative block">
         <span class="sr-only">Search writing</span>
-        <svg class="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#8b949e]" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-          <path d="M10.68 11.74a6 6 0 0 1-7.922-8.982 6 6 0 0 1 8.982 7.922l3.04 3.04a.749.749 0 0 1-.326 1.275.749.749 0 0 1-.734-.215ZM11.5 7a4.5 4.5 0 1 0-9 0 4.5 4.5 0 0 0 9 0Z"></path>
-        </svg>
         <input
           type="text"
           id="thought-search-input"
           data-i18n-placeholder="thoughts_search_placeholder"
           placeholder="Search writing"
-          class="w-full bg-[#161b22] text-[#e6edf3] text-xs pl-9 pr-4 py-2.5 min-h-[38px] rounded border border-[#30363d] focus:outline-none focus:border-[#10b981] placeholder-[#8b949e]/60 font-mono transition-colors"
+          class="w-full bg-[#161b22] text-[#e6edf3] text-sm px-3.5 py-2.5 min-h-[42px] rounded border border-[#30363d] placeholder-[#8b949e]/70 font-mono transition-colors"
         />
       </label>
 
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-[11px]">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
         <div class="flex flex-wrap items-center gap-1.5" id="blog-tag-bar">
-          <span class="text-[#8b949e] mr-0.5" data-i18n="thoughts_tag_filter_label">Tags</span>
+          <span class="text-[#8b949e] mr-1" data-i18n="thoughts_tag_filter_label">Tags</span>
           <button
             type="button"
-            class="tag-filter-btn px-2 py-1 min-h-[28px] rounded border border-[#30363d] bg-[#161b22] text-[#8b949e] hover:text-[#e6edf3] transition-colors cursor-pointer"
+            class="tag-filter-btn px-2.5 py-1 min-h-[32px] rounded border border-[#30363d] bg-transparent text-[#8b949e] hover:text-[#e6edf3] hover:border-[#484f58] transition-colors cursor-pointer whitespace-nowrap"
             data-tag="all"
             aria-pressed="true"
             data-i18n="thoughts_tag_all"
@@ -120,7 +117,7 @@ const allTags = Array.from(
           {allTags.map((tag) => (
             <button
               type="button"
-              class="tag-filter-btn px-2 py-1 min-h-[28px] rounded border border-[#30363d] bg-[#161b22] text-[#8b949e] hover:text-[#e6edf3] transition-colors cursor-pointer"
+              class="tag-filter-btn px-2.5 py-1 min-h-[32px] rounded border border-[#30363d] bg-transparent text-[#8b949e] hover:text-[#e6edf3] hover:border-[#484f58] transition-colors cursor-pointer whitespace-nowrap"
               data-tag={tag.toLowerCase()}
             >
               {tag}
@@ -134,7 +131,7 @@ const allTags = Array.from(
             <button
               type="button"
               id="btn-sort-newest"
-              class="sort-btn px-2.5 py-1 min-h-[28px] text-[#e6edf3] bg-[#1b212a] cursor-pointer transition-colors"
+              class="sort-btn px-3 py-1 min-h-[32px] text-[#e6edf3] cursor-pointer transition-colors whitespace-nowrap"
               data-order="desc"
               aria-pressed="true"
               data-i18n="thoughts_sort_newest"
@@ -144,7 +141,7 @@ const allTags = Array.from(
             <button
               type="button"
               id="btn-sort-oldest"
-              class="sort-btn px-2.5 py-1 min-h-[28px] text-[#8b949e] bg-[#161b22] cursor-pointer transition-colors"
+              class="sort-btn px-3 py-1 min-h-[32px] text-[#8b949e] cursor-pointer transition-colors whitespace-nowrap"
               data-order="asc"
               aria-pressed="false"
               data-i18n="thoughts_sort_oldest"
@@ -167,17 +164,17 @@ const allTags = Array.from(
 
           return (
             <article
-              class={`thought-card ${cat.className} relative border-b border-[#30363d] px-2 sm:px-3 py-5 group`}
+              class={`thought-card ${cat.className} relative border-b border-[#30363d] px-2 sm:px-3 py-5 group transition-colors`}
               data-category={category}
               data-tags={(post.data.tags || []).join(',').toLowerCase()}
               data-title={post.data.title.toLowerCase()}
               data-desc={(post.data.description || '').toLowerCase()}
               data-timestamp={timestamp}
             >
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-[#8b949e]">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#8b949e]">
                 <a
                   href={`/thoughts?category=${cat.key}`}
-                  class={`${cat.className} cat-label relative z-10 font-semibold hover:underline underline-offset-4`}
+                  class={`${cat.className} cat-label relative z-10 font-medium hover:underline underline-offset-4`}
                   data-filter-category-link={cat.key}
                   data-i18n={cat.labelKey}
                 >{cat.label}</a>
@@ -185,31 +182,22 @@ const allTags = Array.from(
                 <span class="post-reading-time" data-reading-en={reading.textEn} data-reading-sv={reading.textSv}>
                   {reading.textEn}
                 </span>
-                <div class="flex flex-wrap items-center gap-1.5 sm:ml-auto">
-                  {(post.data.tags || []).map((tag) => (
-                    <a
-                      href={`/thoughts?tag=${encodeURIComponent(tag.toLowerCase())}`}
-                      class="relative z-10 text-[10px] text-[#8b949e] bg-[#161b22] border border-[#30363d] px-1.5 py-0.5 rounded hover:text-[#e6edf3] hover:border-[#484f58] transition-colors"
-                      data-filter-tag-link={tag.toLowerCase()}
-                    >{tag}</a>
-                  ))}
-                  {post.data.pdfUrl && (
-                    <span class="text-[10px] text-[#4fbf8b] border border-[#4fbf8b]/40 px-1.5 py-0.5 rounded" title={post.data.pdfName || 'Companion PDF'}>
-                      PDF
-                    </span>
-                  )}
-                </div>
+                {post.data.pdfUrl && (
+                  <span class="ml-auto text-xs text-[#4fbf8b]" title={post.data.pdfName || 'Companion PDF'}>
+                    PDF
+                  </span>
+                )}
               </div>
 
               <h2 class="mt-2 text-base sm:text-lg font-semibold text-[#e6edf3]">
-                <a href={`/thoughts/${post.id}`} class="text-[#e6edf3] hover:text-[var(--cat)] hover:underline underline-offset-4 transition-colors focus-visible:outline-none">
+                <a href={`/thoughts/${post.id}`} class="text-[#e6edf3] hover:text-[var(--cat)] hover:underline underline-offset-4 transition-colors">
                   <span class="absolute inset-0" aria-hidden="true"></span>
                   {post.data.title}
                 </a>
               </h2>
 
               {post.data.description && (
-                <p class="mt-1 max-w-[62ch] font-serif text-[16px] leading-relaxed text-[#b0bac4]">
+                <p class="mt-1 max-w-[62ch] font-serif text-base leading-relaxed text-[#b0bac4]">
                   {post.data.description}
                 </p>
               )}
@@ -229,7 +217,6 @@ const allTags = Array.from(
 
     <div class="pt-6 border-t border-[#30363d] flex items-center justify-between text-xs text-[#8b949e]">
       <a href="/" class="hover:text-[#e6edf3] transition-colors" data-i18n="thoughts_back_home">Back home</a>
-      <span class="select-none font-mono" aria-hidden="true">:wq</span>
     </div>
   </main>
 

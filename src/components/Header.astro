@@ -4,6 +4,10 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isProjects = currentPath.startsWith('/projects');
 const isThoughts = currentPath.startsWith('/thoughts');
 const isFiles = currentPath.startsWith('/files');
+
+const linkBase = 'nav-link whitespace-nowrap py-1 transition-colors';
+const activeClass = 'text-[#e6edf3]';
+const inactiveClass = 'text-[#8b949e] hover:text-[#e6edf3]';
 ---
 
 <!-- Placeholder in normal flow so the fixed header causes no layout shift -->
@@ -12,19 +16,19 @@ const isFiles = currentPath.startsWith('/files');
 <header id="site-header" class="fixed top-0 left-0 right-0 w-full z-50 pointer-events-none">
   <div
     id="header-surface"
-    class="pointer-events-auto w-full max-w-[1400px] mx-auto px-3 sm:px-8 py-2 sm:py-3.5 pt-[calc(0.5rem+env(safe-area-inset-top,0px))] sm:pt-3.5 transition-[padding-top,padding-bottom] duration-200 ease-out"
+    class="pointer-events-auto w-full max-w-6xl mx-auto px-3 sm:px-6 py-3 pt-[calc(0.75rem+env(safe-area-inset-top,0px))] transition-[padding] duration-200 ease-out"
   >
-    <div class="w-full flex items-center justify-between gap-3 sm:gap-6">
+    <div class="w-full flex items-center justify-between gap-2 sm:gap-6">
       <a href="/" class="group flex items-baseline gap-2 shrink-0">
         <span class="text-sm font-bold tracking-tight text-[#e6edf3] group-hover:text-[#10b981] transition-colors">gulo</span>
-        <span class="text-[11px] text-[#8b949e] hidden md:inline">Gustav Löfqvist</span>
+        <span class="text-xs text-[#8b949e] hidden md:inline">Gustav Löfqvist</span>
       </a>
 
-      <nav id="header-nav" class="flex items-center flex-nowrap gap-3 sm:gap-5 text-xs shrink-0 overflow-x-auto no-scrollbar" aria-label="Main navigation">
-        <div id="nav-links" class="relative flex items-center gap-3 sm:gap-5 shrink-0">
+      <nav id="header-nav" class="flex items-center gap-2 sm:gap-5 text-xs min-w-0" aria-label="Main navigation">
+        <div id="nav-links" class="relative flex items-center gap-2 sm:gap-5">
           <a
             href="/projects"
-            class={`nav-link py-1.5 sm:py-1 transition-colors ${isProjects ? 'text-[#e6edf3]' : 'text-[#8b949e] hover:text-[#e6edf3]'}`}
+            class={`${linkBase} ${isProjects ? activeClass : inactiveClass}`}
             data-i18n="nav_projects"
             data-nav="projects"
             data-color="#a78bfa"
@@ -32,7 +36,7 @@ const isFiles = currentPath.startsWith('/files');
           >projects</a>
           <a
             href="/thoughts"
-            class={`nav-link py-1.5 sm:py-1 transition-colors ${isThoughts ? 'text-[#e6edf3]' : 'text-[#8b949e] hover:text-[#e6edf3]'}`}
+            class={`${linkBase} ${isThoughts ? activeClass : inactiveClass}`}
             data-i18n="nav_thoughts"
             data-nav="thoughts"
             data-color="#f59e0b"
@@ -40,7 +44,7 @@ const isFiles = currentPath.startsWith('/files');
           >writing</a>
           <a
             href="/files"
-            class={`nav-link py-1.5 sm:py-1 transition-colors ${isFiles ? 'text-[#e6edf3]' : 'text-[#8b949e] hover:text-[#e6edf3]'}`}
+            class={`${linkBase} ${isFiles ? activeClass : inactiveClass}`}
             data-i18n="nav_files"
             data-nav="files"
             data-color="#38bdf8"
@@ -48,18 +52,11 @@ const isFiles = currentPath.startsWith('/files');
           >files</a>
           <span id="nav-underline" class="pointer-events-none absolute bottom-0 left-0 h-[2px] rounded-full opacity-0 transition-all duration-300 ease-out" aria-hidden="true"></span>
         </div>
-        <a
-          href="https://github.com/abbguslof"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hidden md:inline-flex items-center gap-1 py-1 text-[#8b949e] hover:text-[#e6edf3] transition-colors"
-          aria-label="GitHub profile"
-        >github<span class="text-[10px]">↗</span></a>
 
         <button
           type="button"
           id="header-terminal-toggle"
-          class="py-1.5 sm:py-1 text-[#10b981] hover:text-[#e6edf3] transition-colors cursor-pointer flex items-center gap-1.5"
+          class="py-1 text-[#10b981] hover:text-[#e6edf3] transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap"
           title="Toggle terminal"
           aria-label="Toggle terminal"
         >
@@ -67,18 +64,18 @@ const isFiles = currentPath.startsWith('/files');
           <span class="hidden sm:inline" data-i18n="nav_terminal">terminal</span>
         </button>
 
-        <div class="flex items-center gap-1 select-none" id="lang-toggle-container" title="Switch language">
+        <div class="flex items-center gap-0.5 sm:gap-1 select-none shrink-0" id="lang-toggle-container" title="Switch language">
           <button
             type="button"
             id="btn-lang-en"
-            class="lang-btn px-1 py-1 text-[10px] font-bold transition-colors cursor-pointer text-[#e6edf3]"
+            class="lang-btn px-1 py-1 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap text-[#e6edf3]"
             aria-label="Switch to English"
           >EN</button>
-          <span class="text-[#30363d] text-[10px]">/</span>
+          <span class="text-[#484f58] text-xs" aria-hidden="true">/</span>
           <button
             type="button"
             id="btn-lang-sv"
-            class="lang-btn px-1 py-1 text-[10px] font-bold transition-colors cursor-pointer text-[#8b949e] hover:text-[#e6edf3]"
+            class="lang-btn px-1 py-1 text-xs font-bold transition-colors cursor-pointer whitespace-nowrap text-[#8b949e] hover:text-[#e6edf3]"
             aria-label="Växla till svenska"
           >SV</button>
         </div>
@@ -89,27 +86,19 @@ const isFiles = currentPath.startsWith('/files');
 
 <style>
   #site-header {
-    background-color: rgba(13, 17, 23, 0.72);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(48, 54, 61, 0.25);
-  }
-
-  #site-header.is-scrolled {
-    background-color: rgba(13, 17, 23, 0.92);
-    border-bottom: 1px solid rgba(48, 54, 61, 0.7);
+    background-color: #0d1117;
+    border-bottom: 1px solid #30363d;
   }
 
   #header-surface.is-scrolled {
-    padding-top: 0.5rem;
-    padding-bottom: 0.5rem;
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
   }
 </style>
 
 <script>
   import { setSiteLang } from '../scripts/i18n-client';
 
-  const siteHeader = document.getElementById('site-header');
   const headerSurface = document.getElementById('header-surface');
   let isScrolled = false;
   let ticking = false;
@@ -118,7 +107,6 @@ const isFiles = currentPath.startsWith('/files');
     const shouldShrink = window.scrollY > 60;
     if (shouldShrink !== isScrolled) {
       isScrolled = shouldShrink;
-      siteHeader?.classList.toggle('is-scrolled', isScrolled);
       headerSurface?.classList.toggle('is-scrolled', isScrolled);
     }
     ticking = false;

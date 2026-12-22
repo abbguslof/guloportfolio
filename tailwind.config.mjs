@@ -24,7 +24,6 @@ export default {
       fontFamily: {
         mono: [
           'JetBrains Mono',
-          'Geist Mono',
           'ui-monospace',
           'SFMono-Regular',
           'Menlo',
@@ -33,15 +32,14 @@ export default {
           'monospace',
         ],
         sans: [
-          'Inter',
-          'Geist',
+          'ui-sans-serif',
           'system-ui',
           '-apple-system',
           'BlinkMacSystemFont',
           'Segoe UI',
-          'Roboto',
           'sans-serif',
         ],
+        serif: ['Newsreader Variable', 'Newsreader', 'Georgia', 'serif'],
       },
     },
   },

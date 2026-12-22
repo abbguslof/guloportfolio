@@ -22,8 +22,8 @@
   --color-tui-purple: #a78bfa;
   --color-tui-red: #f85149;
 
-  --font-mono: "JetBrains Mono", "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-  --font-sans: Inter, Geist, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-serif: "Newsreader Variable", Newsreader, Georgia, Cambria, "Times New Roman", serif;
 }
 
@@ -96,67 +96,29 @@ body {
   background: #484f58;
 }
 
-/* ============================================================================
-   COCKPIT TERMINAL SELECTION
-   Universal crisp dark text on vivid green highlight across every element
-   ============================================================================ */
-::selection,
-*::selection,
-input::selection,
-textarea::selection,
-pre::selection,
-code::selection,
-span::selection,
-a::selection,
-p::selection,
-h1::selection,
-h2::selection,
-h3::selection,
-blockquote::selection {
-  background-color: #2ea043 !important;
-  color: #0d1117 !important;
-  -webkit-text-fill-color: #0d1117 !important;
-  text-shadow: none !important;
-}
-
-::-moz-selection,
-*::-moz-selection {
-  background-color: #2ea043 !important;
-  color: #0d1117 !important;
-  text-shadow: none !important;
+::selection {
+  background-color: #10b981;
+  color: #0d1117;
+  text-shadow: none;
 }
 
 /* ============================================================================
    PANELS
-   Flat surfaces. No glass, no colored glow. One border, one radius.
+   Flat tinted surfaces. One border, no glass, no shadow.
    ============================================================================ */
-.file-card,
-.cat-toggle-card,
-.project-card,
-.tui-window,
-.tui-card,
-.tui-panel,
 #terminal-window,
 #terminal-closed-card,
-div.rounded-lg.bg-\[\#161b22\],
-article.rounded-lg.bg-\[\#161b22\],
-footer > div > div.rounded-lg {
+.tui-window,
+.tui-card,
+.tui-panel {
   background-color: #161b22;
   border: 1px solid #30363d;
   box-shadow: none;
 }
 
-.file-card:hover,
-#terminal-closed-card:hover,
-.project-card:hover,
-.thought-item:hover {
-  background-color: #1b212a;
-  border-color: #484f58;
-}
-
 /* ============================================================================
    WRITING CATEGORY COLORS
-   Category color lives on the label and a thin rule only. Nothing else.
+   Each category carries its own accent through labels, rules and filters.
    ============================================================================ */
 .cat-thought { --cat: #e0a43a; }
 .cat-guide { --cat: #56b6e8; }
@@ -171,11 +133,7 @@ footer > div > div.rounded-lg {
   border-left-color: var(--cat);
 }
 
-
-/* ============================================================================
-   WRITING ROWS
-   The category rule is the only colored edge on a writing row.
-   ============================================================================ */
+/* Writing rows */
 .thought-item {
   border-left: 2px solid transparent;
 }
@@ -183,25 +141,25 @@ footer > div > div.rounded-lg {
   border-left-color: var(--cat, #30363d);
 }
 
-/* Form Inputs, Search Grep Bars & Select Elements (Crisp & completely opaque) */
+/* Form Inputs, Search Bars & Select Elements */
 input[type="text"],
 input[type="search"],
 input[type="email"],
 textarea,
 select {
   background-color: #161b22;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
   caret-color: var(--page-accent, #10b981);
 }
 
-input[type="text"]:focus,
-input[type="search"]:focus,
-input[type="email"]:focus,
-textarea:focus,
-select:focus {
+input[type="text"]:focus-visible,
+input[type="search"]:focus-visible,
+input[type="email"]:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--page-accent, #10b981);
+  outline-offset: 2px;
   border-color: var(--page-accent, #10b981) !important;
-  box-shadow: 0 0 0 1px var(--page-accent, #10b981), 0 0 12px color-mix(in srgb, var(--page-accent, #10b981) 25%, transparent) !important;
+  box-shadow: none !important;
 }
 
 select option {
@@ -209,35 +167,24 @@ select option {
   color: #e6edf3;
 }
 
-/* Smooth universal transition for buttons, links, pills and interactive elements */
+/* Quiet, consistent transitions for interactive controls */
 a,
-button,
-.nav-link,
-.proj-filter-btn,
-.tag-filter-btn,
-.file-cat-btn,
-.sort-btn,
-.copy-cmd-btn,
-.code-copy-btn,
-.file-download-btn,
-.file-expand-toggle,
-.cat-toggle-card,
-.thought-item {
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+button {
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
 }
 
 /* ============================================================================
-   SLEEK COCKPIT CODE BLOCKS (Easy to read, clean syntax, one-click copy)
+   LONG-FORM CODE
    ============================================================================ */
 .prose pre,
 pre.astro-code {
   background-color: #0d1117 !important;
   border: 1px solid #30363d !important;
-  border-radius: 0.5rem !important;
+  border-radius: 0.375rem !important;
   padding: 1.1rem 1.25rem !important;
   position: relative;
   overflow-x: auto;
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.45);
+  box-shadow: none !important;
 }
 
 /* Reset code inside pre so it never gets highlighted badge styles */
@@ -254,7 +201,7 @@ pre.astro-code code {
   color: #e6edf3 !important;
 }
 
-/* Only INLINE code (not inside pre) gets the badge style */
+/* Inline code uses the post category accent */
 .prose :not(pre)>code {
   color: var(--prose-accent, #10b981) !important;
   background-color: color-mix(in srgb, var(--prose-accent, #10b981) 8%, #161b22) !important;
@@ -325,16 +272,16 @@ pre.astro-code code {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
-  padding: 0.25rem 0.55rem;
-  font-size: 0.6875rem;
+  padding: 0.3rem 0.6rem;
+  font-size: 0.75rem;
   font-family: var(--font-mono);
   color: #8b949e;
   background-color: #161b22;
   border: 1px solid #30363d;
   border-radius: 0.25rem;
   cursor: pointer;
-  opacity: 0.6;
-  transition: all 0.2s ease;
+  opacity: 0.8;
+  transition: color 0.16s ease, border-color 0.16s ease, background-color 0.16s ease, opacity 0.16s ease;
   user-select: none;
   z-index: 10;
 }
@@ -380,16 +327,7 @@ html[data-lang="sv"] .lang-en-only {
    ACCESSIBILITY & KEYBOARD NAVIGATION (Tab / Shift+Tab / Focus-Visible)
    ============================================================================ */
 :focus-visible {
-  outline: 2px solid #10b981;
-  outline-offset: 2px;
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible,
-[tabindex]:focus-visible {
-  outline: 2px solid #10b981;
+  outline: 2px solid #10b981 !important;
   outline-offset: 2px;
 }
 
@@ -420,15 +358,6 @@ main :focus-visible {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-  }
-  /* Active tap feedback on touchscreen devices */
-  button:active,
-  a:active,
-  .file-card:active,
-  .thought-item:active,
-  .project-card:active {
-    opacity: 0.92;
-    transform: scale(0.99);
   }
 }
 /* ============================================================================
@@ -461,42 +390,19 @@ main :focus-visible {
   background-color: #1b212a;
 }
 
-.tag-filter-btn[aria-pressed="true"] {
-  color: #d8dee5;
-  background-color: #1b212a;
-  border-color: #8b949e;
+.tag-filter-btn[aria-pressed="true"],
+.proj-filter-btn[aria-pressed="true"],
+.file-cat-btn[aria-pressed="true"] {
+  color: #e6edf3;
+  background-color: #1f242c;
+  border-color: #484f58;
 }
 
 .sort-btn[aria-pressed="true"] {
   color: #e6edf3;
-  background-color: #1b212a;
+  background-color: #1f242c;
 }
 .sort-btn[aria-pressed="false"] {
   color: #8b949e;
-  background-color: #161b22;
-}
-
-/* ============================================================================
-   PAGE ENTRANCE
-   A fixed wash fades out on load. It does not create a stacking context on the
-   content, so fullscreen terminal positioning stays relative to the viewport.
-   ============================================================================ */
-#page-fade {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  background: #0d1117;
-  opacity: 0;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  #page-fade {
-    animation: page-fade-out 260ms ease-out forwards;
-  }
-}
-
-@keyframes page-fade-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
+  background-color: transparent;
 }

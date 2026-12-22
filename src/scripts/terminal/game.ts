@@ -99,7 +99,7 @@ export function handleGameCommand(args: string[], lang: LangCode): string {
 
     return lang === 'sv'
       ? `
-<div class="text-xs font-mono space-y-2 p-3.5 rounded bg-[#0d1117] border border-[#10b981] shadow-lg">
+<div class="text-xs font-mono space-y-2 p-3.5 rounded bg-[#0d1117] border border-[#10b981]">
   <div class="text-[#10b981] font-bold flex items-center gap-2">
     <span>🎉</span>
     <span>HURRA! DU GISSADE HELT RÄTT!</span>
@@ -113,7 +113,7 @@ export function handleGameCommand(args: string[], lang: LangCode): string {
   </div>
 </div>`
       : `
-<div class="text-xs font-mono space-y-2 p-3.5 rounded bg-[#0d1117] border border-[#10b981] shadow-lg">
+<div class="text-xs font-mono space-y-2 p-3.5 rounded bg-[#0d1117] border border-[#10b981]">
   <div class="text-[#10b981] font-bold flex items-center gap-2">
     <span>🎉</span>
     <span>BULLSEYE! CORRECT GUESS!</span>

@@ -148,6 +148,7 @@ export const translations = {
     not_found_status: '404',
     not_found_title: 'Page not found',
     not_found_desc: 'That page does not exist. It may have moved or the link may be wrong.',
+    not_found_where: 'Where to go instead',
     not_found_back_cockpit: '[Home]',
     not_found_browse_projects: '[Projects]',
     not_found_read_thoughts: '[Writing]',
@@ -155,7 +156,7 @@ export const translations = {
 
     // Terminal
     term_input_placeholder: "type 'help', 'school', 'swim', 'cat whoami.md'...",
-    term_closed_title: 'About Gustav',
+    term_closed_title: 'About Gurra',
     term_reopen_btn: 'Open terminal',
     term_hide_btn_title: 'Hide the terminal and this card',
     term_boot_status: 'STATION_BOOT // SYSTEM_READY',
@@ -170,7 +171,7 @@ export const translations = {
     term_minimized_pill: 'MINIMIZED',
     term_bio_trigger_label: 'Profile & bio available in background',
     term_bio_trigger_action: 'Click to show bio',
-    term_cat_hint_text: 'About Gustav',
+    term_cat_hint_text: 'About Gurra',
     term_cat_hint_dismiss: '',
     term_cat_hint_tooltip: 'Click to dismiss notice',
     term_more_below: 'scroll for projects & articles',
@@ -344,6 +345,7 @@ export const translations = {
     not_found_status: '404',
     not_found_title: 'Sidan hittades inte',
     not_found_desc: 'Den sidan finns inte. Den kan ha flyttats eller länken kan vara fel.',
+    not_found_where: 'Gå hit istället',
     not_found_back_cockpit: '[Hem]',
     not_found_browse_projects: '[Projekt]',
     not_found_read_thoughts: '[Texter]',
@@ -351,7 +353,7 @@ export const translations = {
 
     // Terminal
     term_input_placeholder: "skriv 'help', 'school', 'swim', 'cat whoami.md'...",
-    term_closed_title: 'Om Gustav',
+    term_closed_title: 'Om Gurra',
     term_reopen_btn: 'Öppna terminal',
     term_hide_btn_title: 'Dölj terminalen och det här kortet',
     term_boot_status: 'STATION_BOOT // SYSTEM_READY',
@@ -366,7 +368,7 @@ export const translations = {
     term_minimized_pill: 'MINIMERAD',
     term_bio_trigger_label: 'Profil & biografi finns i bakgrunden',
     term_bio_trigger_action: 'Klicka för att visa bio',
-    term_cat_hint_text: 'Om Gustav',
+    term_cat_hint_text: 'Om Gurra',
     term_cat_hint_dismiss: '',
     term_cat_hint_tooltip: 'Klicka för att dölja notisen',
     term_more_below: 'scrolla för projekt & anteckningar',

@@ -1,5 +1,5 @@
 ---
-// src/pages/projects/[slug].astro - Projektsida med fullständig dokumentation & länkade resurser
+// src/pages/projects/[slug].astro - Project detail page
 import Layout from '../../layouts/Layout.astro';
 import Header from '../../components/Header.astro';
 import InteractiveTerminal from '../../components/InteractiveTerminal.astro';
@@ -22,18 +22,9 @@ const { Content: ContentSv } = projectSv ? await render(projectSv) : { Content: 
 // Linked downloads from collection (matched by clean slug e.g. mc-cluster)
 const allDownloads = await getCollection('downloads');
 const linkedDownloads = allDownloads.filter((d) => (d.data.relatedProjects || []).includes(slug));
-
-// Status styling
-const statusColors: Record<string, string> = {
-  ACTIVE: 'text-[#10b981] border-[#10b981]/40',
-  COMPLETED: 'text-[#38bdf8] border-[#38bdf8]/40',
-  WIP: 'text-[#f59e0b] border-[#f59e0b]/40',
-  MAINTAINED: 'text-[#a78bfa] border-[#a78bfa]/40',
-  ARCHIVED: 'text-[#8b949e] border-[#8b949e]/40',
-};
 ---
 
-<Layout 
+<Layout
   titleEn={`${projectEn.data.title} // gulo`}
   titleSv={`${projectSv ? projectSv.data.title : projectEn.data.title} // gulo`}
   descriptionEn={projectEn.data.description}
@@ -41,157 +32,130 @@ const statusColors: Record<string, string> = {
 >
   <Header />
 
-  <!-- Global terminal on subpages (opens on header button click) -->
   <InteractiveTerminal isSubpage={true} />
 
-  <main id="main-content" tabindex="-1" class="w-full max-w-3xl mx-auto py-4 space-y-8 outline-none" style="--page-accent:#a78bfa;">
-    <!-- Breadcrumb -->
-    <div class="mb-5 sm:mb-8">
-      <nav class="flex flex-wrap items-center gap-2 text-[11px] text-[#8b949e]" aria-label="Breadcrumb">
+  <main id="main-content" tabindex="-1" class="w-full py-4 outline-none" style="--page-accent:#a78bfa;">
+    <div class="w-full max-w-[46rem] space-y-8">
+      <nav class="flex flex-wrap items-center gap-2 text-xs text-[#8b949e]" aria-label="Breadcrumb">
         <a href="/" class="hover:text-[#e6edf3] transition-colors">Home</a>
         <span aria-hidden="true">/</span>
         <a href="/projects" class="text-[#a78bfa] hover:underline underline-offset-4 transition-colors">Projects</a>
         <span aria-hidden="true">/</span>
-        <span class="truncate max-w-[44ch]">{slug}</span>
+        <span class="truncate max-w-[44ch] text-[#e6edf3]">{slug}</span>
       </nav>
-    </div>
 
-    <!-- Project Header -->
-    <header class="pb-5 sm:pb-6 mb-6 sm:mb-8 border-b border-[#30363d]">
-      <div class="flex items-center justify-between gap-3 mb-3 flex-wrap">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="text-[11px] text-[#8b949e]" data-i18n={`projects_cat_${projectEn.data.category.toLowerCase()}`}>
+      <!-- Project Header -->
+      <header class="pb-6 border-b border-[#30363d]">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 mb-4 text-xs text-[#8b949e]">
+          <span data-i18n={`projects_cat_${projectEn.data.category.toLowerCase()}`}>
             {projectEn.data.category}
           </span>
-          <span class="text-[11px] text-[#8b949e]">{statusColors[projectEn.data.status] ? projectEn.data.status.toLowerCase() : projectEn.data.status}</span>
-        </div>
+          <span>{projectEn.data.status.toLowerCase()}</span>
 
-        {(projectEn.data.pdfUrl || projectSv?.data?.pdfUrl) && (
-          <a 
-            href={projectEn.data.pdfUrl || projectSv?.data?.pdfUrl}
-            download={projectEn.data.pdfName || projectSv?.data?.pdfName || `${slug}.pdf`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 text-xs font-mono font-semibold px-2.5 py-1.5 min-h-[32px] rounded bg-[#161b22] border border-[#10b981]/50 text-[#10b981] hover:bg-[#10b981]/15 hover:border-[#10b981] transition-all ml-auto shadow-sm group"
-            title={projectEn.data.pdfName || projectSv?.data?.pdfName || 'Download Project PDF'}
-          >
-            <span class="text-xs group-hover:translate-y-0.5 transition-transform">↓</span>
-            <span>PDF</span>
-            {(projectEn.data.pdfName || projectSv?.data?.pdfName) && (
-              <span class="text-[10px] text-[#8b949e] hidden sm:inline">({projectEn.data.pdfName || projectSv?.data?.pdfName})</span>
-            )}
-            <span class="text-[10px] text-[#8b949e]">↗</span>
-          </a>
-        )}
-      </div>
-
-      <h1 class="text-xl sm:text-2xl md:text-3xl font-bold text-[#e6edf3] tracking-tight mb-3 break-words">
-        <span class="lang-en-only">{projectEn.data.title}</span>
-        <span class="lang-sv-only">{projectSv.data.title}</span>
-      </h1>
-
-      <p class="mt-3 max-w-[62ch] border-l-2 border-[#484f58] pl-3 font-serif text-[17px] leading-snug text-[#a8b1bb] mb-5 sm:mb-6">
-        <span class="lang-en-only">{projectEn.data.description}</span>
-        <span class="lang-sv-only">{projectSv.data.description}</span>
-      </p>
-
-      <!-- Tech tags & Links -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 pt-2">
-        <div class="flex flex-wrap gap-1.5">
-          {projectEn.data.tech.map((t) => (
-            <span class="text-[11px] text-[#8b949e]">{t}</span>
-          ))}
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-mono">
           {(projectEn.data.pdfUrl || projectSv?.data?.pdfUrl) && (
-            <a 
+            <a
               href={projectEn.data.pdfUrl || projectSv?.data?.pdfUrl}
               download={projectEn.data.pdfName || projectSv?.data?.pdfName || `${slug}.pdf`}
               target="_blank"
               rel="noopener noreferrer"
-              class="px-3 py-1.5 min-h-[34px] sm:min-h-auto rounded border border-[#30363d] text-[#8b949e] hover:text-[#e6edf3] hover:border-[#484f58] transition-colors flex items-center gap-1.5"
+              class="ml-auto inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-mono font-medium px-2.5 py-1.5 min-h-[32px] rounded border border-[#30363d] text-[#10b981] hover:border-[#10b981] hover:bg-[#10b981]/10 transition-colors"
+              title={projectEn.data.pdfName || projectSv?.data?.pdfName || 'Download Project PDF'}
             >
               <span>PDF</span>
-              <span class="text-[10px]">↗</span>
-            </a>
-          )}
-          {projectEn.data.repoUrl && (
-            <a 
-              href={projectEn.data.repoUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-3 py-1.5 min-h-[34px] sm:min-h-auto rounded border border-[#30363d] text-[#8b949e] hover:text-[#e6edf3] hover:border-[#484f58] transition-colors flex items-center gap-1.5"
-            >
-              <span data-i18n="projects_source_code">Source</span>
-              <span class="text-[10px]">↗</span>
-            </a>
-          )}
-          {projectEn.data.liveUrl && (
-            <a 
-              href={projectEn.data.liveUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="px-3 py-1.5 min-h-[34px] sm:min-h-auto rounded border border-[#30363d] text-[#8b949e] hover:text-[#e6edf3] hover:border-[#484f58] transition-colors flex items-center gap-1.5"
-            >
-              <span data-i18n="projects_live_demo">Live</span>
-              <span class="text-[10px]">↗</span>
             </a>
           )}
         </div>
-      </div>
-    </header>
 
-    <!-- Project Body (Markdown Content) -->
-    <article class="prose prose-invert max-w-none text-[#e6edf3]
-      prose-headings:text-[#e6edf3] prose-headings:font-bold
-      prose-h2:text-lg prose-h2:border-b prose-h2:border-[#30363d] prose-h2:pb-2 prose-h2:mt-8
-      prose-h3:text-base prose-h3:text-[#a8b1bb]
-      prose-p:text-[#c9d1d9]
-      prose-blockquote:border-l-[#10b981] prose-blockquote:text-[#8b949e] prose-blockquote:italic
-      prose-a:text-[#10b981] prose-a:underline prose-a:hover:text-[#e6edf3]">
-      <div class="lang-en-only">
-        {ContentEn && <ContentEn />}
-      </div>
-      <div class="lang-sv-only">
-        {ContentSv ? <ContentSv /> : (ContentEn && <ContentEn />)}
-      </div>
-    </article>
+        <h1 class="font-serif text-3xl sm:text-4xl font-medium text-[#e6edf3] tracking-tight leading-[1.14] mb-4 break-words">
+          <span class="lang-en-only">{projectEn.data.title}</span>
+          <span class="lang-sv-only">{projectSv.data.title}</span>
+        </h1>
 
-    <!-- Attached Downloads if applicable -->
-    {linkedDownloads.length > 0 && (
-      <div class="mt-12 p-4 rounded-lg bg-[#161b22] border border-[#30363d] font-mono tui-panel">
-        <div class="text-xs font-bold text-[#10b981] mb-2 flex items-center gap-2">
-          <span>↓</span>
-          <span data-i18n="projects_downloads_title">DOWNLOADABLE RESOURCES LINKED TO THIS PROJECT:</span>
-        </div>
-        <div class="space-y-2 pt-2 border-t border-[#30363d]/60">
-          {linkedDownloads.map((dl) => (
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs pt-1">
-              <div>
-                <span class="font-semibold text-[#e6edf3]">{dl.data.name}</span>
-                <span class="text-[#8b949e] ml-2">({dl.data.size})</span>
-              </div>
-              <a 
-                href={dl.data.fileUrl} 
-                download={dl.data.filename}
-                class="px-3 py-1.5 rounded bg-[#0d1117] border border-[#30363d] text-[#10b981] hover:bg-[#10b981] hover:text-[#0d1117] hover:border-[#10b981] transition-all text-xs text-center font-medium"
+        <p class="max-w-[62ch] border-l-2 border-[#484f58] pl-3 font-serif text-lg leading-relaxed text-[#b0bac4] mb-5">
+          <span class="lang-en-only">{projectEn.data.description}</span>
+          <span class="lang-sv-only">{projectSv.data.description}</span>
+        </p>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+          <div class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#8b949e]">
+            {projectEn.data.tech.map((t) => (
+              <span>{t}</span>
+            ))}
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 sm:gap-3 text-xs font-mono">
+            {projectEn.data.repoUrl && (
+              <a
+                href={projectEn.data.repoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 min-h-[34px] rounded border border-[#30363d] text-[#8b949e] hover:text-[#e6edf3] hover:border-[#484f58] transition-colors flex items-center whitespace-nowrap"
               >
-                [Download {dl.data.filename} ↓]
+                <span data-i18n="projects_source_code">Source</span>
               </a>
-            </div>
-          ))}
+            )}
+            {projectEn.data.liveUrl && (
+              <a
+                href={projectEn.data.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 min-h-[34px] rounded border border-[#30363d] text-[#8b949e] hover:text-[#e6edf3] hover:border-[#484f58] transition-colors flex items-center whitespace-nowrap"
+              >
+                <span data-i18n="projects_live_demo">Live</span>
+              </a>
+            )}
+          </div>
         </div>
+      </header>
+
+      <!-- Project Body (Markdown Content) -->
+      <article class="prose prose-invert max-w-none text-[#e6edf3]
+        prose-headings:text-[#e6edf3] prose-headings:font-bold
+        prose-h2:text-lg prose-h2:border-b prose-h2:border-[#30363d] prose-h2:pb-2 prose-h2:mt-8
+        prose-h3:text-base prose-h3:text-[#a8b1bb]
+        prose-p:text-[#c9d1d9]
+        prose-blockquote:border-l-[#10b981] prose-blockquote:text-[#8b949e]
+        prose-a:text-[#10b981] prose-a:underline prose-a:hover:text-[#e6edf3]">
+        <div class="lang-en-only">
+          {ContentEn && <ContentEn />}
+        </div>
+        <div class="lang-sv-only">
+          {ContentSv ? <ContentSv /> : (ContentEn && <ContentEn />)}
+        </div>
+      </article>
+
+      <!-- Attached Downloads if applicable -->
+      {linkedDownloads.length > 0 && (
+        <div class="p-4 rounded-md bg-[#161b22] border border-[#30363d] font-mono tui-panel">
+          <div class="text-xs font-bold text-[#10b981] mb-2">
+            <span data-i18n="projects_downloads_title">DOWNLOADABLE RESOURCES LINKED TO THIS PROJECT:</span>
+          </div>
+          <div class="space-y-2 pt-2 border-t border-[#30363d]/60">
+            {linkedDownloads.map((dl) => (
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs pt-1">
+                <div>
+                  <span class="font-semibold text-[#e6edf3]">{dl.data.name}</span>
+                  <span class="text-[#8b949e] ml-2">({dl.data.size})</span>
+                </div>
+                <a
+                  href={dl.data.fileUrl}
+                  download={dl.data.filename}
+                  class="px-3 py-1.5 rounded bg-[#0d1117] border border-[#30363d] text-[#10b981] hover:bg-[#10b981] hover:text-[#0d1117] hover:border-[#10b981] transition-colors text-xs text-center font-medium whitespace-nowrap"
+                >
+                  Download {dl.data.filename}
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div class="pt-6 border-t border-[#30363d] flex flex-wrap items-center justify-between gap-3 text-xs">
+        <a href="/projects" class="text-[#a78bfa] hover:underline underline-offset-4 transition-colors" data-i18n="projects_back_btn">[Back to projects]</a>
+        <a href="#" class="text-[#8b949e] hover:text-[#e6edf3] transition-colors" data-i18n="back_to_top">[Back to top]</a>
       </div>
-    )}
-
-
-    <div class="mt-12 pt-6 border-t border-[#30363d] flex flex-wrap items-center justify-between gap-3 text-xs">
-      <a href="/projects" class="text-[#a78bfa] hover:underline underline-offset-4 transition-colors" data-i18n="projects_back_btn">[Back to projects]</a>
-      <a href="#" class="text-[#8b949e] hover:text-[#e6edf3] transition-colors" data-i18n="back_to_top">[Back to top]</a>
     </div>
   </main>
 
   <Footer />
 </Layout>
-
