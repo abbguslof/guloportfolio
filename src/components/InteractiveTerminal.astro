@@ -820,17 +820,17 @@ const dynamicFileSystemSv = {
                      (window.performance && window.performance.navigation && window.performance.navigation.type === 1);
     if (isReload) {
       sessionStorage.removeItem('terminal_cat_hint_dismissed');
+      sessionStorage.removeItem('gulo_boot_intro_played');
     }
     let catHintDismissed = sessionStorage.getItem('terminal_cat_hint_dismissed') === 'true';
 
     // ==========================================
-    // 0. AUTHENTIC LINUX BOOT INTRO (ONCE PER VISIT, DESKTOP ONLY)
-    // ==========================================
-    // ==========================================
-    // 0. AUTHENTIC LINUX BOOT INTRO (ONCE PER VISIT, DESKTOP ONLY)
+    // 0. AUTHENTIC LINUX BOOT INTRO (ONCE PER VISIT/REFRESH, ANY PAGE, DESKTOP ONLY)
     // ==========================================
     const BOOT_CONFIG = {
       storageKey: 'gulo_boot_intro_played',
+      cooldownKey: 'gulo_boot_last_run',
+      cooldownMs: 30000,
       timings: {
         // Stage 1: Kernel cascade finishes around 423ms, then a short pause before the splash
         kernelHandoff: 520,
@@ -991,13 +991,26 @@ const dynamicFileSystemSv = {
       }
 
       const hasBootPlayed = sessionStorage.getItem(BOOT_CONFIG.storageKey) === 'true';
-      if (!force && (hasBootPlayed || isSubpage || is404 || viaCli)) {
+      if (!force && (hasBootPlayed || viaCli)) {
         if (bootScreen) bootScreen.style.display = 'none';
         if (termBody) {
           termBody.style.visibility = 'visible';
           termBody.style.opacity = '1';
         }
         return false;
+      }
+
+      if (!force) {
+        const lastRun = Number(sessionStorage.getItem(BOOT_CONFIG.cooldownKey) || '0');
+        if (lastRun > 0 && Date.now() - lastRun < BOOT_CONFIG.cooldownMs) {
+          sessionStorage.setItem(BOOT_CONFIG.storageKey, 'true');
+          if (bootScreen) bootScreen.style.display = 'none';
+          if (termBody) {
+            termBody.style.visibility = 'visible';
+            termBody.style.opacity = '1';
+          }
+          return false;
+        }
       }
 
       if (!bootScreen) {
@@ -1009,6 +1022,7 @@ const dynamicFileSystemSv = {
       }
 
       sessionStorage.setItem(BOOT_CONFIG.storageKey, 'true');
+      sessionStorage.setItem(BOOT_CONFIG.cooldownKey, String(Date.now()));
       clearBootTimers();
       clearBootDismissListeners();
 
@@ -1112,7 +1126,7 @@ const dynamicFileSystemSv = {
       return true;
     }
 
-    // Boot intro is launched from restoreWindow() when the terminal is opened on the home page.
+    // Boot intro is launched from restoreWindow() on the first terminal open on any page.
 
     // Replay intro when user runs 'reset' / 'reboot' command on any page
     window.addEventListener('terminal-reboot', () => {
@@ -1368,7 +1382,7 @@ const dynamicFileSystemSv = {
         setTimeout(clearOpening, 260);
       }
 
-      const shouldBoot = !isSubpage && !is404 && !skipAnimation &&
+      const shouldBoot = !skipAnimation &&
         sessionStorage.getItem('navigated_via_cli') !== 'true' &&
         sessionStorage.getItem(BOOT_CONFIG.storageKey) !== 'true';
       const bootStarted = shouldBoot ? playBootIntro(false) : false;
@@ -2246,7 +2260,7 @@ const dynamicFileSystemSv = {
             'help', 'status', 'whoami', 'bio', 'cv', 'school', 'swim', 'contact', 'msg',
             'projects', 'thoughts', 'files', 'calc', 'guess', 'git', 'nvim',
             'ls', 'cd', 'cat', 'grep', 'open', 'wget', 'bg', 'lang',
-            'fastfetch', 'uptime', 'history', 'clear', 'reset', 'exit'
+            'fastfetch', 'uptime', 'history', 'clear', 'reset', 'systemctl', 'exit'
           ];
 
           // Full list of completable commands when the user has started typing
@@ -2269,7 +2283,7 @@ const dynamicFileSystemSv = {
             'msg', 'message', 'say', 'feedback',
             // Shell actions & downloads
             'bg', 'exit', 'close', 'wget', 'dl', 'download',
-            'reset', 'reboot', 'restart', 'factory-reset', 'defaults',
+            'reset', 'reboot', 'restart', 'factory-reset', 'defaults', 'systemctl', 'shutdown', 'poweroff', 'halt', 'suspend', 'hibernate',
             // Allowed fun easter eggs (as requested: cowsay, gulo, etc. - matrix & secrets excluded)
             'cowsay', 'gulo', 'gulogulo', 'wolverine', 'järv', 'jarv',
             'sudo', 'sl', 'rm', 'linux', 'windows', 'echo', 'man'
@@ -2326,6 +2340,16 @@ const dynamicFileSystemSv = {
 
         if ((mainCmd === 'lang' || mainCmd === 'language' || mainCmd === 'sprak' || mainCmd === 'språk') && tokens.length === 2) {
           availableItems = ['en', 'se', 'sv', 'eng', 'swe', 'english', 'swedish', 'engelska', 'svenska'];
+          const matches = availableItems.filter(item => item.toLowerCase().startsWith(lastToken.toLowerCase()));
+          if (matches.length === 1) {
+            tokens[tokens.length - 1] = matches[0];
+            input.value = tokens.join(' ');
+          }
+          return;
+        }
+
+        if (mainCmd === 'systemctl' && tokens.length === 2) {
+          availableItems = ['shutdown', 'reboot', 'restart', 'sleep', 'status', 'poweroff', 'halt', 'suspend', 'hibernate', 'stop'];
           const matches = availableItems.filter(item => item.toLowerCase().startsWith(lastToken.toLowerCase()));
           if (matches.length === 1) {
             tokens[tokens.length - 1] = matches[0];

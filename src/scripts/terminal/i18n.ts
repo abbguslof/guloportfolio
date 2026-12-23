@@ -164,6 +164,7 @@ export function getExtendedHelpHtml(lang: LangCode): string {
           <div><code class="text-[#10b981]">history</code> : Visa de senaste 25 kommandona</div>
           <div><code class="text-[#10b981]">clear</code>, <code class="text-[#10b981]">cls</code> : Rensa terminalskärmen</div>
           <div><code class="text-[#10b981]">reset</code> : Återställ alla inställningar, språk (EN), historik &amp; notiser till standard</div>
+          <div><code class="text-[#10b981]">systemctl &lt;shutdown|reboot|restart|sleep|status&gt;</code> : Styr terminalen (eller skriv bara shutdown, reboot, restart, sleep)</div>
           <div><code class="text-[#10b981]">exit</code>, <code class="text-[#10b981]">close</code> : Stäng terminalfönstret (eller klicka på [x])</div>
           <div><code class="text-[#10b981]">Esc</code> : Avsluta fullskärmsläge</div>
         </div>
@@ -261,6 +262,7 @@ export function getExtendedHelpHtml(lang: LangCode): string {
           <div><code class="text-[#10b981]">history</code> : View previous 25 executed commands</div>
           <div><code class="text-[#10b981]">clear</code>, <code class="text-[#10b981]">cls</code> : Clear terminal output window</div>
           <div><code class="text-[#10b981]">reset</code> : Restore all preferences, language (EN), history &amp; notices to defaults</div>
+          <div><code class="text-[#10b981]">systemctl &lt;shutdown|reboot|restart|sleep|status&gt;</code> : Control the terminal (or just type shutdown, reboot, restart, sleep)</div>
           <div><code class="text-[#10b981]">exit</code>, <code class="text-[#10b981]">close</code> : Close terminal window (or click [x])</div>
           <div><code class="text-[#10b981]">Esc</code> : Exit fullscreen mode</div>
         </div>

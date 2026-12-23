@@ -876,6 +876,30 @@ ${ctx.escapeHtml(node.content)}
     'factory-reset': (args, ctx) => commands.reset(args, ctx),
     defaults: (args, ctx) => commands.reset(args, ctx),
     default: (args, ctx) => commands.reset(args, ctx),
+    shutdown: (_args, ctx) => {
+      ctx.exitTerminal();
+    },
+    systemctl: (args, ctx) => {
+      const isSv = ctx.lang === 'sv';
+      const raw = (args[0] || '').toLowerCase().trim();
+      const sub = raw.replace(/\.service$/, '');
+      if (!sub) {
+        return `<div class="text-[#f59e0b] font-mono text-xs">${isSv ? 'Användning: systemctl <shutdown|reboot|restart|sleep|status>' : 'Usage: systemctl <shutdown|reboot|restart|sleep|status>'}</div>`;
+      }
+      if (['shutdown', 'poweroff', 'halt', 'stop'].includes(sub)) {
+        return commands.shutdown(args.slice(1), ctx);
+      }
+      if (['reboot', 'restart'].includes(sub)) {
+        return commands.reboot(args.slice(1), ctx);
+      }
+      if (['sleep', 'suspend', 'hibernate'].includes(sub)) {
+        return commands.sleep(args.slice(1), ctx);
+      }
+      if (sub === 'status') {
+        return commands.status(args.slice(1), ctx);
+      }
+      return `<div class="text-[#f85149] font-mono text-xs">${isSv ? `systemctl: okänd enhet eller åtgärd '${ctx.escapeHtml(raw)}'.` : `systemctl: unknown unit or operation '${ctx.escapeHtml(raw)}'.`}</div>`;
+    },
 
     uptime: (_args, ctx) => {
       const up = calculateUptime();
@@ -918,6 +942,7 @@ ${ctx.escapeHtml(node.content)}
         calc: { descSv: 'Säker matematisk miniräknare utan eval.', descEn: 'Safe mathematical expression evaluator without eval.', syn: 'calc <uttryck>' },
         wget: { descSv: 'Laddar ned resurser, arkivpaket och artikeldokument (PDF) direkt till din disk.', descEn: 'Downloads resources, archive packages, and article companion PDFs directly to your disk.', syn: 'wget <filnamn>' },
         bg: { descSv: 'Växlar ambient bakgrundseffekt.', descEn: 'Switches the ambient background effect.', syn: 'bg [standard|topo|dither|ascii|dots|pixel|shimmer|off]' },
+        systemctl: { descSv: 'Stänger av, startar om eller växlar terminalens läge.', descEn: 'Shuts down, reboots, or switches the terminal state.', syn: 'systemctl <shutdown|reboot|restart|sleep|status>' },
         status: { descSv: 'Visar aktuell status, homelab och tillgänglighet.', descEn: 'Shows the current status, homelab, and availability.', syn: 'status' },
         echo: { descSv: 'Skriver ut säker text till terminalen.', descEn: 'Prints sanitized text to the terminal.', syn: 'echo <text>' }
       };
@@ -1289,6 +1314,10 @@ ${ctx.escapeHtml(node.content)}
   commands['fgrep'] = commands['grep'];
   commands['cls'] = commands['clear'];
   commands['close'] = commands['exit'];
+  commands['poweroff'] = commands['shutdown'];
+  commands['halt'] = commands['shutdown'];
+  commands['suspend'] = commands['sleep'];
+  commands['hibernate'] = commands['sleep'];
 
   commands['whoisgulo'] = commands['whoami'];
   commands['whoamgulo'] = commands['whoami'];
