@@ -47,56 +47,56 @@ export const statusPresets: Record<PresetKey, StatusProfile> = {
   regular: {
     name: 'Regular Semester / Normal läsperiod',
     badge: {
-      sv: 'Läsperiod & Simning',
-      en: 'Semester & Swimming',
+      sv: 'Läsperiod och simning',
+      en: 'Semester and swimming',
     },
     activity: {
-      sv: 'Civilingenjör Datateknik på Chalmers, årskurs två. RIU-idrottare godkänd av Svenska Simförbundet. Fem simpass och tre gympass de flesta veckor.',
-      en: 'Computer Science and Engineering at Chalmers, year two. RIU athlete approved by the Swedish Swimming Federation. Five swim sessions and three gym sessions most weeks.',
+      sv: 'Jag läser andra året på Civilingenjör Datateknik på Chalmers och är RIU-idrottare. Oftast blir det fem simpass och tre gympass i veckan.',
+      en: 'Computer Science and Engineering at Chalmers, year two. RIU athlete approved by the Swedish Swimming Federation. Usually five swim sessions and three gym sessions a week.',
     },
     focus: {
       sv: 'System, nätverkssäkerhet, Linux och sprintsimning.',
       en: 'Systems, network security, Linux, and sprint swimming.',
     },
     mood: {
-      sv: 'Kaffe, Neovim-keybindings, och Proxmox-arkitektur.',
-      en: 'Coffee, Neovim keybindings, and Proxmox architecture.',
+      sv: 'Kaffe, Neovim-genvägar och Proxmox.',
+      en: 'Coffee, Neovim keybindings, and Proxmox.',
     },
     homelab: {
-      sv: 'Proxmox-server, Raspberry Pi-enheter och självhostade tjänster.',
-      en: 'Proxmox server, Raspberry Pi cluster, and self-hosted services.',
+      sv: 'Proxmox, servrar och självhostade tjänster.',
+      en: 'Proxmox, servers, and self-hosted services.',
     },
     availability: {
       sv: 'Öppen för sommarjobb 2027, praktik och examensarbete.',
-      en: 'Open to summer 2027 internships, thesis work, and technical projects.',
+      en: 'Open to summer 2027 internships, thesis work and projects.',
     },
   },
 
   exam: {
     name: 'Exam Week / Tentavecka',
     badge: {
-      sv: 'Tentor Tentamensperiod & Plugg',
-      en: 'Finals Finals Week & Deep Focus',
+      sv: 'Tentaperiod och plugg',
+      en: 'Finals week and focus',
     },
     activity: {
-      sv: 'Tentamensperiod på Chalmers! Repeterar teorifrågor, algoritmer och datateknik.',
-      en: 'Final exams period at Chalmers! Reviewing systems theory, algorithms, and computing fundamentals.',
+      sv: 'Tentamensperiod på Chalmers. Repeterar teori, algoritmer och datateknik.',
+      en: 'Exam period at Chalmers. Reviewing systems theory, algorithms and computing fundamentals.',
     },
     focus: {
-      sv: 'Tentaplugg och problemlösning. Svarstider kan vara något fördröjda.',
-      en: 'Exam preparation and problem solving. Response times may be slightly delayed.',
+      sv: 'Tentaplugg och problemlösning. Svarstiderna kan vara lite längre.',
+      en: 'Exam preparation and problem solving. Replies may be slower than usual.',
     },
     mood: {
-      sv: 'Svart kaffe, whiteboard-pennor och öronproppar.',
+      sv: 'Svart kaffe, whiteboardpennor och öronproppar.',
       en: 'Black coffee, whiteboard markers, and earplugs.',
     },
     homelab: {
-      sv: 'Serverarkitektur i underhållsläge / automatisk backup aktiv.',
-      en: 'Server architecture in maintenance mode / automated backups active.',
+      sv: 'Proxmox, servrar och självhostade tjänster.',
+      en: 'Proxmox, servers, and self-hosted services.',
     },
     availability: {
-      sv: 'Begränsad tillgänglighet fram till tentaperiodens slut.',
-      en: 'Limited availability until the exam period concludes.',
+      sv: 'Begränsad tillgänglighet under tentaperioden.',
+      en: 'Limited availability during the exam period.',
     },
   },
 
@@ -104,27 +104,27 @@ export const statusPresets: Record<PresetKey, StatusProfile> = {
     name: 'Swim Training Camp / Träningsläger',
     badge: {
       sv: 'Träningsläger',
-      en: 'Training Camp',
+      en: 'Training camp',
     },
     activity: {
-      sv: 'Intensivt elitträningsläger med Growth Objective (GO). Dubbla simpass och sprintoptimering.',
-      en: 'Intensive elite training camp with Growth Objective (GO). Double swim sessions & sprint mechanics.',
+      sv: 'Intensivt träningsläger med Growth Objective (GO). Dubbla simpass och fokus på sprint.',
+      en: 'Intensive training camp with Growth Objective (GO). Double swim sessions and sprint focus.',
     },
     focus: {
-      sv: '50m/100m frisim och fjäril, starteknik, laktattester och återhämtning.',
-      en: '50m/100m freestyle and butterfly, start mechanics, and athletic recovery.',
+      sv: '50 m och 100 m frisim och fjäril, starter och återhämtning.',
+      en: '50 m and 100 m freestyle and butterfly, starts, and recovery.',
     },
     mood: {
       sv: 'Klorlukt, havregrynsgröt och tidiga morgonpass.',
-      en: 'Chlorine scent, oatmeal bowls, and early morning practices.',
+      en: 'Chlorine, oatmeal, and early morning sessions.',
     },
     homelab: {
-      sv: 'Homelab körs autonomt med övervakning över WireGuard.',
-      en: 'Homelab running autonomously with WireGuard monitoring.',
+      sv: 'Proxmox, servrar och självhostade tjänster.',
+      en: 'Proxmox, servers, and self-hosted services.',
     },
     availability: {
-      sv: 'Nås säkrast på kvällstid efter dagens träningspass.',
-      en: 'Best reached in evenings after training sessions.',
+      sv: 'Lättast att nå på kvällarna efter dagens pass.',
+      en: 'Easiest to reach in the evenings after training.',
     },
   },
 
@@ -135,80 +135,80 @@ export const statusPresets: Record<PresetKey, StatusProfile> = {
       en: 'Swedish Championships',
     },
     activity: {
-      sv: 'Tävlar på SM för Mölndals Allmänna Simsällskap (MASS) & Growth Objective (GO).',
-      en: 'Competing at the Swedish National Championships for MASS & Growth Objective (GO).',
+      sv: 'Tävlar på SM för Mölndals Allmänna Simsällskap (MASS) och Growth Objective (GO).',
+      en: 'Competing at the Swedish National Championships for MASS and Growth Objective (GO).',
     },
     focus: {
-      sv: 'Individuell sprint (50m/100m fri och fjäril) och lagkapper för MASS.',
-      en: 'Individual sprint events (50m/100m free & fly) and relays for MASS.',
+      sv: 'Individuell sprint (50 m och 100 m frisim och fjäril) och lagkapper för MASS.',
+      en: 'Individual sprint events (50 m and 100 m freestyle and butterfly) and relays for MASS.',
     },
     mood: {
-      sv: '⚡ Full tävlingsfokus, snabba lopp och laganda.',
-      en: '⚡ Full race focus, sprint speed, and team spirit.',
+      sv: 'Tävlingsfokus och snabba lopp.',
+      en: 'Race focus and fast heats.',
     },
     homelab: {
-      sv: 'Servrar och driftsatta tjänster rullar stabilt i bakgrunden.',
-      en: 'Servers and deployed services humming stably in the background.',
+      sv: 'Proxmox, servrar och självhostade tjänster.',
+      en: 'Proxmox, servers, and self-hosted services.',
     },
     availability: {
-      sv: 'Fokus på tävlingspassen. Svarar på mejl mellan tävlingspassen.',
-      en: 'Focused on race sessions. Checking email between prelims and finals.',
+      sv: 'Fokus på tävlingspassen. Jag svarar på mejl mellan passen.',
+      en: 'Focused on race sessions. I check email between prelims and finals.',
     },
   },
 
   hackathon: {
     name: 'Homelab Sprint / Hackathon',
     badge: {
-      sv: '[⚡ SPRINT] Homelab & Kod-sprint',
-      en: '[⚡ SPRINT] Homelab & Code Sprint',
+      sv: 'Projektsprint',
+      en: 'Project sprint',
     },
     activity: {
-      sv: 'Heltidsfokus på personliga infrastrukturprojekt, Linux, Proxmox och självhostade tjänster.',
-      en: 'Dedicated hacking sprint on homelab infra, Linux, Proxmox & self-hosted services.',
+      sv: 'Fokus på personliga infrastrukturprojekt, Linux, Proxmox och självhostade tjänster.',
+      en: 'Focused on personal infrastructure projects, Linux, Proxmox and self-hosted services.',
     },
     focus: {
-      sv: 'Nätverkssäkerhet, Proxmox VM-arkitektur & utvecklingsverktyg.',
-      en: 'Network security, Proxmox VM architecture & developer tooling.',
+      sv: 'Nätverkssäkerhet, Proxmox och utvecklingsverktyg.',
+      en: 'Network security, Proxmox, and developer tooling.',
     },
     mood: {
-      sv: '💻 Lo-fi beats, Alacritty-fönster och git commit.',
-      en: '💻 Lo-fi beats, Alacritty terminal windows, and git commits.',
+      sv: 'Lo-fi, terminalfönster och git-commits.',
+      en: 'Lo-fi, terminal windows, and git commits.',
     },
     homelab: {
-      sv: 'Nya containrar och tjänster driftsätts på Proxmox-klustret.',
-      en: 'Deploying new containers and services on the Proxmox cluster.',
+      sv: 'Proxmox, containrar och självhostade tjänster.',
+      en: 'Proxmox, containers, and self-hosted services.',
     },
     availability: {
-      sv: 'Aktiv på GitHub!',
-      en: 'Active on GitHub!',
+      sv: 'Aktiv på GitHub.',
+      en: 'Active on GitHub.',
     },
   },
 
   vacation: {
     name: 'Vacation / Ledighet',
     badge: {
-      sv: '[🏖 LEDIG] Vinter- eller sommarledighet',
-      en: '[🏖 OFF-GRID] Vacation / Off-season',
+      sv: 'Ledighet',
+      en: 'Vacation',
     },
     activity: {
-      sv: 'Friluftsliv, klättring, vandring, cykling eller foto/video med Sony ZV-E10.',
-      en: 'Outdoors, climbing, hiking, cycling, or video/photo with Sony ZV-E10.',
+      sv: 'Friluftsliv, klättring, vandring, cykling eller foto och video.',
+      en: 'Outdoors, climbing, hiking, cycling, or photo and video.',
     },
     focus: {
-      sv: 'Nedvarvning, rörelse i naturen och återhämtning.',
-      en: 'Decompressing, outdoor activities, and recharging.',
+      sv: 'Återhämtning, rörelse och tid utomhus.',
+      en: 'Recovery, movement, and time outdoors.',
     },
     mood: {
-      sv: '🌲 Frisk luft, natur och offline-läge.',
-      en: '🌲 Fresh air, nature, and offline mode.',
+      sv: 'Frisk luft, natur och offline.',
+      en: 'Fresh air, nature, and offline.',
     },
     homelab: {
-      sv: 'Homelab körs i lågenergiläge med automatiska larm.',
-      en: 'Homelab running low-power baseline with automatic alerts.',
+      sv: 'Proxmox, servrar och självhostade tjänster.',
+      en: 'Proxmox, servers, and self-hosted services.',
     },
     availability: {
       sv: 'Svarar sporadiskt på e-post (gurra@gulo.se).',
-      en: 'Checking emails intermittently (gurra@gulo.se).',
+      en: 'Checking email intermittently (gurra@gulo.se).',
     },
   },
 };

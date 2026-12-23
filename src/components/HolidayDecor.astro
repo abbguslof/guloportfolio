@@ -1,0 +1,495 @@
+---
+// Tiny seasonal pixel-art sprite shown on the About card or terminal window.
+import fs from 'node:fs';
+import path from 'node:path';
+
+const pixelartDir = path.join(process.cwd(), 'pixelart');
+const readArt = (name: string) => {
+  let svg = fs.readFileSync(path.join(pixelartDir, `${name}.svg`), 'utf-8');
+  if (!/viewBox=/.test(svg)) svg = svg.replace('<svg ', '<svg viewBox="0 0 32 32" ');
+  return svg;
+};
+
+const themes = [
+  { id: 'christmas', svg: readArt('santahat') },
+  { id: 'halloween', svg: readArt('skeleton') },
+  { id: 'newyear', svg: readArt('partyhat') },
+  { id: 'birthday', svg: readArt('cake') },
+  { id: 'thanksgiving', svg: readArt('turkey') },
+  { id: 'midsummer', svg: readArt('midsommar') },
+  { id: 'nationalday', svg: readArt('sweden') },
+  { id: 'semla', svg: readArt('semla') },
+  { id: 'easter', svg: readArt('easter') },
+];
+---
+
+<div id="holiday-decor" class="holiday-decor" hidden>
+  <button type="button" id="holiday-sprite" class="holiday-sprite" aria-describedby="holiday-tooltip">
+    {themes.map((theme) => (
+      <span class="holiday-art" data-art={theme.id} hidden set:html={theme.svg}></span>
+    ))}
+  </button>
+  <span id="holiday-tooltip" class="holiday-tooltip" role="tooltip"></span>
+</div>
+
+<script>
+  import {
+    getActiveHoliday,
+    getHolidayById,
+    getNextHoliday,
+    type HolidayId,
+  } from '../data/holidays';
+
+  const decor = document.getElementById('holiday-decor') as HTMLElement;
+  const sprite = document.getElementById('holiday-sprite') as HTMLButtonElement;
+  const tooltip = document.getElementById('holiday-tooltip') as HTMLElement;
+  const artEls = Array.from(document.querySelectorAll<HTMLElement>('.holiday-art'));
+
+  if (decor && sprite && tooltip) {
+    const DISMISS_KEY = 'gulo_holiday_dismissed';
+    const PREVIEW_MS = 15000;
+    const POOF_WINDOW_MS = 3000;
+    const POOF_CLICKS = 6;
+    const PUFF_COLORS = ['#e6edf3', '#8b949e', '#f59e0b', '#f85149', '#38bdf8', '#a78bfa'];
+
+    const autoHoliday = getActiveHoliday();
+    const navEntries = performance.getEntriesByType && performance.getEntriesByType('navigation');
+    const isReload =
+      (navEntries && navEntries[0] && (navEntries[0] as PerformanceNavigationTiming).type === 'reload') ||
+      (window.performance && (window.performance as any).navigation && (window.performance as any).navigation.type === 1);
+
+    if (isReload) sessionStorage.removeItem(DISMISS_KEY);
+
+    let dismissed = sessionStorage.getItem(DISMISS_KEY) === 'true';
+    let activeId: HolidayId | null = null;
+    let previewTimer: number | null = null;
+    let poofTimer: number | null = null;
+    let budgeTimer: number | null = null;
+    let poofing = false;
+    let clickTimes: number[] = [];
+
+    function currentLang(): 'en' | 'sv' {
+      return document.documentElement.lang === 'sv' || document.documentElement.getAttribute('data-lang') === 'sv' ? 'sv' : 'en';
+    }
+
+    function clearPreviewTimer() {
+      if (previewTimer !== null) {
+        clearTimeout(previewTimer);
+        previewTimer = null;
+      }
+    }
+
+    function clearPoofTimer() {
+      if (poofTimer !== null) {
+        clearTimeout(poofTimer);
+        poofTimer = null;
+      }
+    }
+
+    function clearPuffs() {
+      decor.querySelectorAll('.holiday-puff').forEach((puff) => puff.remove());
+    }
+
+    function setVisual(id: HolidayId) {
+      const def = getHolidayById(id);
+      if (!def) return;
+      const wasHidden = decor.hidden;
+      activeId = id;
+      decor.dataset.theme = id;
+      artEls.forEach((el) => {
+        el.hidden = el.dataset.art !== id;
+      });
+      const text = def.tooltip[currentLang()];
+      tooltip.textContent = text;
+      sprite.setAttribute('aria-label', text);
+      decor.hidden = false;
+      if (wasHidden) {
+        decor.classList.add('is-entering');
+      }
+    }
+
+    function hideVisual() {
+      activeId = null;
+      decor.hidden = true;
+      decor.classList.remove('is-poofing');
+      decor.classList.remove('is-entering');
+      sprite.classList.remove('is-budging');
+      clearPoofTimer();
+      clearPuffs();
+      poofing = false;
+    }
+
+    function showAuto() {
+      if (autoHoliday && !dismissed) setVisual(autoHoliday.id);
+      else hideVisual();
+    }
+
+    function startPreview(id: HolidayId) {
+      clearPreviewTimer();
+      clearPoofTimer();
+      poofing = false;
+      decor.classList.remove('is-poofing');
+      sprite.classList.remove('is-budging');
+      clearPuffs();
+      dismissed = false;
+      sessionStorage.removeItem(DISMISS_KEY);
+      setVisual(id);
+
+      if (autoHoliday?.id !== id) {
+        previewTimer = window.setTimeout(() => {
+          previewTimer = null;
+          showAuto();
+        }, PREVIEW_MS);
+      }
+    }
+
+    function spawnPuffs() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const count = 18;
+      for (let i = 0; i < count; i += 1) {
+        const puff = document.createElement('span');
+        puff.className = 'holiday-puff';
+        const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.45;
+        const distance = 22 + Math.random() * 28;
+        const size = 4 + Math.floor(Math.random() * 3) * 2;
+        puff.style.setProperty('--px', `${Math.round(Math.cos(angle) * distance)}px`);
+        puff.style.setProperty('--py', `${Math.round(Math.sin(angle) * distance)}px`);
+        puff.style.width = `${size}px`;
+        puff.style.height = `${size}px`;
+        puff.style.backgroundColor = PUFF_COLORS[i % PUFF_COLORS.length];
+        puff.style.animationDelay = `${Math.floor(Math.random() * 40)}ms`;
+        decor.appendChild(puff);
+        window.setTimeout(() => puff.remove(), 650);
+      }
+    }
+
+    function poof() {
+      poofing = true;
+      clearPreviewTimer();
+      decor.classList.add('is-poofing');
+      spawnPuffs();
+      poofTimer = window.setTimeout(() => {
+        poofTimer = null;
+        dismissed = true;
+        sessionStorage.setItem(DISMISS_KEY, 'true');
+        hideVisual();
+      }, 360);
+    }
+
+    sprite.addEventListener('animationend', (event) => {
+      if (event.target !== sprite) return;
+      if (event.animationName === 'holiday-budge') sprite.classList.remove('is-budging');
+      if (event.animationName === 'holiday-enter') decor.classList.remove('is-entering');
+    });
+
+    sprite.addEventListener('click', (event) => {
+      if (!activeId || poofing) return;
+      event.preventDefault();
+      const now = Date.now();
+      clickTimes = clickTimes.filter((time) => now - time < POOF_WINDOW_MS);
+      clickTimes.push(now);
+
+      if (clickTimes.length >= POOF_CLICKS) {
+        clickTimes = [];
+        poof();
+        return;
+      }
+
+      sprite.classList.remove('is-budging');
+      void sprite.offsetWidth;
+      sprite.classList.add('is-budging');
+      if (budgeTimer !== null) clearTimeout(budgeTimer);
+      budgeTimer = window.setTimeout(() => {
+        budgeTimer = null;
+        sprite.classList.remove('is-budging');
+      }, 180);
+    });
+
+    window.addEventListener('lang-change', () => {
+      if (!activeId) return;
+      const def = getHolidayById(activeId);
+      if (!def) return;
+      const text = def.tooltip[currentLang()];
+      tooltip.textContent = text;
+      sprite.setAttribute('aria-label', text);
+    });
+
+    window.addEventListener('holiday-preview', ((event: CustomEvent) => {
+      const raw = typeof event.detail === 'string' ? event.detail.trim().toLowerCase() : '';
+      const target = raw ? getHolidayById(raw) : (autoHoliday ?? getNextHoliday(new Date()));
+      if (!target) return;
+      clickTimes = [];
+      startPreview(target.id);
+    }) as EventListener);
+
+    showAuto();
+  }
+</script>
+
+<style is:global>
+  .holiday-decor {
+    --hs: 40px;
+    --top: -2.4375rem;
+    --left: -0.5rem;
+    position: absolute;
+    top: var(--top);
+    left: var(--left);
+    z-index: 30;
+    width: var(--hs);
+    height: var(--hs);
+    pointer-events: auto;
+  }
+
+  .holiday-decor[data-theme="christmas"] {
+    --top: -2.25rem;
+    --left: -0.8125rem;
+  }
+
+  .holiday-decor[hidden] {
+    display: none !important;
+  }
+
+  body.terminal-fullscreen .holiday-decor {
+    display: none !important;
+  }
+
+  .holiday-sprite {
+    display: flex;
+    width: var(--hs);
+    height: var(--hs);
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transform-origin: 50% 100%;
+  }
+
+  .holiday-sprite.is-budging {
+    animation: holiday-budge 160ms ease-out;
+  }
+
+  .holiday-decor.is-entering .holiday-sprite {
+    animation: holiday-enter 260ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .holiday-art {
+    display: block;
+    width: var(--hs);
+    height: var(--hs);
+    pointer-events: none;
+  }
+
+  .holiday-art[hidden] {
+    display: none;
+  }
+
+  .holiday-art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    image-rendering: pixelated;
+    transform-origin: 50% 100%;
+  }
+
+  .holiday-art[data-art="christmas"] {
+    transform: translate(1px, 3px) rotate(-31deg);
+    transform-origin: 50% 100%;
+  }
+
+  .holiday-art[data-art="halloween"] {
+    transform: rotate(-6deg);
+    transform-origin: 50% 100%;
+  }
+
+  .holiday-art[data-art="newyear"] {
+    transform: translate(-8px, 7px) rotate(-38deg);
+    transform-origin: 50% 100%;
+  }
+
+  .holiday-art[data-art="thanksgiving"] {
+    transform: translateX(5px);
+    transform-origin: 50% 100%;
+  }
+
+  .holiday-art[data-art="semla"] {
+    transform: translateX(3px);
+    transform-origin: 50% 100%;
+  }
+
+  .holiday-art[data-art="birthday"] {
+    transform: translate(5px, 0);
+    transform-origin: 50% 100%;
+  }
+
+  .holiday-art[data-art="easter"] {
+    transform: translate(4px, 0) rotate(5deg);
+    transform-origin: 50% 100%;
+  }
+
+  .holiday-art[data-art="midsummer"] {
+    transform: translateX(7px);
+    transform-origin: 50% 100%;
+  }
+
+  .holiday-art[data-art="nationalday"] {
+    transform: translateX(12px);
+    transform-origin: 50% 100%;
+  }
+
+  .holiday-art[data-art="christmas"] svg { animation: holiday-hop 2.6s steps(2, end) infinite; }
+  .holiday-art[data-art="halloween"] svg { animation: holiday-wiggle 1.1s steps(2, end) infinite; }
+  .holiday-art[data-art="newyear"] svg { animation: holiday-hop 1.8s steps(2, end) infinite; }
+  .holiday-art[data-art="birthday"] svg { animation: holiday-hop 2.2s steps(2, end) infinite; }
+  .holiday-art[data-art="thanksgiving"] svg { animation: holiday-bob 2.4s steps(2, end) infinite; }
+  .holiday-art[data-art="midsummer"] svg { animation: holiday-sway-x 2.6s steps(2, end) infinite; }
+  .holiday-art[data-art="nationalday"] svg { animation: holiday-sway-x 2.4s steps(2, end) infinite; }
+  .holiday-art[data-art="semla"] svg { animation: holiday-bob 2.6s steps(2, end) infinite; }
+  .holiday-art[data-art="easter"] svg { animation: holiday-hop 2.8s steps(2, end) infinite; }
+
+  .holiday-tooltip {
+    display: none;
+    position: absolute;
+    left: calc(100% + 8px);
+    top: 30px;
+    width: max-content;
+    max-width: min(240px, calc(100vw - 72px));
+    padding: 0.35rem 0.55rem;
+    border: 1px solid #30363d;
+    border-radius: 4px;
+    background-color: #0d1117;
+    color: #e6edf3;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    text-align: left;
+    white-space: normal;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 160ms ease, transform 160ms ease;
+    pointer-events: none;
+    z-index: 40;
+  }
+
+  @media (min-width: 640px) and (hover: hover) and (pointer: fine) {
+    .holiday-tooltip {
+      display: block;
+    }
+
+    .holiday-decor:hover .holiday-tooltip {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .holiday-decor.is-poofing .holiday-sprite {
+    animation: holiday-poof-pop 340ms ease-out forwards;
+    pointer-events: none;
+  }
+
+  .holiday-decor.is-poofing .holiday-tooltip {
+    display: none;
+  }
+
+  @keyframes holiday-hop {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-2px); }
+  }
+
+  @keyframes holiday-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-1px); }
+  }
+
+  @keyframes holiday-sway-x {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(1px); }
+  }
+
+  @keyframes holiday-wiggle {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(1px) translateY(-1px); }
+  }
+
+  @keyframes holiday-budge {
+    0% { transform: scale(1) translateY(0); }
+    35% { transform: scale(1.06, 0.88) translateY(2px); }
+    70% { transform: scale(0.97, 1.05) translateY(-2px); }
+    100% { transform: scale(1) translateY(0); }
+  }
+
+  @keyframes holiday-enter {
+    0% { opacity: 0; transform: scale(0.5) translateY(4px); }
+    70% { opacity: 1; transform: scale(1.04) translateY(-1px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  @keyframes holiday-poof-pop {
+    0% { transform: scale(1); opacity: 1; }
+    40% { transform: scale(1.18) translateY(-2px); opacity: 1; }
+    100% { transform: scale(0.7) translateY(3px); opacity: 0; }
+  }
+
+  @media (max-width: 639px) {
+    .holiday-decor {
+      --hs: 36px;
+      --top: -1.9375rem;
+      --left: -0.25rem;
+    }
+
+    .holiday-decor[data-theme="christmas"] {
+      --top: -1.9375rem;
+      --left: -0.375rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .holiday-sprite,
+    .holiday-art svg {
+      animation: none !important;
+    }
+    .holiday-decor.is-poofing .holiday-sprite {
+      opacity: 0;
+    }
+    .holiday-tooltip {
+      transition: none;
+    }
+  }
+</style>
+
+<style is:global>
+  .holiday-puff {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 4px;
+    height: 4px;
+    margin: -2px 0 0 -2px;
+    pointer-events: none;
+    animation: holiday-puff-fly 380ms steps(7, jump-start) forwards;
+    z-index: 35;
+  }
+
+  @keyframes holiday-puff-fly {
+    0% {
+      transform: translate(0, 0) scale(1);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(var(--px), var(--py)) scale(0.4);
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .holiday-puff {
+      display: none;
+    }
+  }
+</style>

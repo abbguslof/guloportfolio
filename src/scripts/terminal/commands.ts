@@ -17,6 +17,7 @@ import { evaluateMathExpression } from './calc';
 import { handleGameCommand } from './game';
 import { handleNvimCommand } from './nvim';
 import { calculateUptime, isSiteOnline } from '../../data/telemetry';
+import { HOLIDAYS, getActiveHoliday, getHolidayById, getNextHoliday } from '../../data/holidays';
 import { setSiteLang } from '../i18n-client';
 import { sendTerminalMessage, setPendingMessage } from './messaging';
 
@@ -878,6 +879,27 @@ ${ctx.escapeHtml(node.content)}
     default: (args, ctx) => commands.reset(args, ctx),
     shutdown: (_args, ctx) => {
       ctx.exitTerminal();
+    },
+    holiday: (args, ctx) => {
+      const isSv = ctx.lang === 'sv';
+      const raw = (args[0] || '').toLowerCase().trim();
+      const requested = raw ? getHolidayById(raw) : null;
+      if (raw && !requested) {
+        const names = HOLIDAYS.map((holiday) => holiday.id).join(', ');
+        return `<div class="text-[#f85149] font-mono text-xs">${isSv ? `Okänd högtid '${ctx.escapeHtml(raw)}'.` : `Unknown holiday '${ctx.escapeHtml(raw)}'.`} ${isSv ? 'Använd:' : 'Use:'} ${ctx.escapeHtml(names)}</div>`;
+      }
+      const activeToday = getActiveHoliday();
+      const target = requested ?? activeToday ?? getNextHoliday(new Date());
+      if (!target) {
+        return `<div class="text-[#f85149] font-mono text-xs">${isSv ? 'Ingen högtid hittades.' : 'No holiday found.'}</div>`;
+      }
+      window.dispatchEvent(new CustomEvent('holiday-preview', { detail: target.id }));
+      const label = target.label[isSv ? 'sv' : 'en'];
+      const persistent = activeToday?.id === target.id;
+      if (persistent) {
+        return `<div class="text-[#10b981] font-mono text-xs">${isSv ? `Visar ${ctx.escapeHtml(label)}.` : `Showing ${ctx.escapeHtml(label)}.`}</div>`;
+      }
+      return `<div class="text-[#10b981] font-mono text-xs">${isSv ? `Visar ${ctx.escapeHtml(label)} i 15 sekunder.` : `Showing ${ctx.escapeHtml(label)} for 15 seconds.`}</div>`;
     },
     systemctl: (args, ctx) => {
       const isSv = ctx.lang === 'sv';
