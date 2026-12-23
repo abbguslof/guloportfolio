@@ -324,6 +324,7 @@ const dynamicFileSystemSv = {
             sessionStorage.removeItem('terminal_nav_scroll_y');
             sessionStorage.removeItem('navigated_via_cli');
             sessionStorage.removeItem('terminal_cat_hint_dismissed');
+            sessionStorage.removeItem('gulo_boot_intro_played');
             sessionStorage.removeItem('terminal_closed_by_user');
             sessionStorage.removeItem('terminal_opened_on_mobile');
           }
@@ -836,7 +837,7 @@ const dynamicFileSystemSv = {
         // Handoff transition animation duration (ms)
         handoffAnimMs: 100,
         // Stage 2: Time centered Gustav splash stays on screen (ms)
-        splashDuration: 1810,
+        splashDuration: 2000,
         // Stage 3: Snappy fade out into interactive shell (ms)
         exitFadeMs: 130,
       },

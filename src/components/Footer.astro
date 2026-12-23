@@ -6,22 +6,23 @@ const year = new Date().getFullYear();
 <footer class="mt-14 sm:mt-20 pt-6 pb-8 sm:pb-10 border-t border-[#30363d] text-xs text-[#8b949e]">
   <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-5">
     <div class="space-y-1.5">
-      <p class="text-[#e6edf3]">gulo.se</p>
+      <a href="/" class="block w-fit text-[#e6edf3]">gulo.se</a>
       <p>
         Gothenburg, <time id="footer-clock" datetime="">--:--</time>
       </p>
       <p data-i18n="footer_built">Built with <a href="https://astro.build" target="_blank" rel="noopener noreferrer" class="text-[#8b949e] underline decoration-[#30363d] underline-offset-2 hover:text-[#e6edf3] hover:decoration-[#8b949e]">Astro</a>. The source is on <a href="https://github.com/abbguslof/guloportfolio" target="_blank" rel="noopener noreferrer" class="text-[#8b949e] underline decoration-[#30363d] underline-offset-2 hover:text-[#e6edf3] hover:decoration-[#8b949e]">GitHub</a>.</p>
     </div>
 
-    <nav class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs" aria-label="Footer navigation">
-      <a href="/#about" id="footer-about-link" class="hover:text-[#e6edf3] transition-colors whitespace-nowrap" data-i18n="footer_link_about">about</a>
-      <a href="/projects" class="hover:text-[#e6edf3] transition-colors whitespace-nowrap" data-i18n="footer_link_portfolio">projects</a>
-      <a href="/thoughts" class="hover:text-[#e6edf3] transition-colors whitespace-nowrap" data-i18n="footer_link_blog">writing</a>
-      <a href="/files" class="hover:text-[#e6edf3] transition-colors whitespace-nowrap" data-i18n="footer_link_files">files</a>
-      <a href="/ai" class="hover:text-[#e6edf3] transition-colors whitespace-nowrap" data-i18n="footer_link_ai">ai</a>
-      <a href="https://github.com/abbguslof" target="_blank" rel="noopener noreferrer" class="hover:text-[#e6edf3] transition-colors whitespace-nowrap">github</a>
-      <a href="#" data-email-link data-email-user="gurra" data-email-domain="gulo.se" class="hover:text-[#e6edf3] transition-colors whitespace-nowrap">email</a>
-      <a href="https://chalmers.se" target="_blank" rel="noopener noreferrer" class="hover:text-[#e6edf3] transition-colors whitespace-nowrap">chalmers.se</a>
+    <nav id="footer-nav" class="relative flex flex-wrap items-center gap-x-4 gap-y-2 text-xs" aria-label="Footer navigation">
+      <a href="/#about" id="footer-about-link" class="footer-nav-link hover:text-[#e6edf3] transition-colors whitespace-nowrap" data-i18n="footer_link_about">about</a>
+      <a href="/projects" class="footer-nav-link hover:text-[#e6edf3] transition-colors whitespace-nowrap" data-i18n="footer_link_portfolio">projects</a>
+      <a href="/thoughts" class="footer-nav-link hover:text-[#e6edf3] transition-colors whitespace-nowrap" data-i18n="footer_link_blog">writing</a>
+      <a href="/files" class="footer-nav-link hover:text-[#e6edf3] transition-colors whitespace-nowrap" data-i18n="footer_link_files">files</a>
+      <a href="/ai" class="footer-nav-link hover:text-[#e6edf3] transition-colors whitespace-nowrap" data-i18n="footer_link_ai">ai</a>
+      <a href="https://github.com/abbguslof" target="_blank" rel="noopener noreferrer" class="footer-nav-link hover:text-[#e6edf3] transition-colors whitespace-nowrap">github</a>
+      <a href="#" data-email-link data-email-user="gurra" data-email-domain="gulo.se" class="footer-nav-link hover:text-[#e6edf3] transition-colors whitespace-nowrap">email</a>
+      <a href="https://chalmers.se" target="_blank" rel="noopener noreferrer" class="footer-nav-link hover:text-[#e6edf3] transition-colors whitespace-nowrap">chalmers.se</a>
+      <span id="footer-underline" class="pointer-events-none absolute left-0 top-0 h-px w-0 rounded-full bg-white opacity-0 transition-all duration-300 ease-out" aria-hidden="true"></span>
     </nav>
   </div>
 
@@ -41,6 +42,57 @@ const year = new Date().getFullYear();
       }
       window.dispatchEvent(new HashChangeEvent('hashchange'));
     }
+  });
+
+  const footerNav = document.getElementById('footer-nav');
+  const footerUnderline = document.getElementById('footer-underline');
+  const footerLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('#footer-nav .footer-nav-link'));
+  let hoveredFooterLink: HTMLAnchorElement | null = null;
+
+  function positionFooterUnderline(link: HTMLAnchorElement | null) {
+    if (!footerNav || !footerUnderline) return;
+    if (!link) {
+      footerUnderline.style.opacity = '0';
+      return;
+    }
+    const navRect = footerNav.getBoundingClientRect();
+    const linkRect = link.getBoundingClientRect();
+    footerUnderline.style.left = `${linkRect.left - navRect.left}px`;
+    footerUnderline.style.top = `${linkRect.bottom - navRect.top - 1}px`;
+    footerUnderline.style.width = `${linkRect.width}px`;
+    footerUnderline.style.opacity = '0.7';
+  }
+
+  footerLinks.forEach((link) => {
+    link.addEventListener('mouseenter', () => {
+      hoveredFooterLink = link;
+      positionFooterUnderline(link);
+    });
+    link.addEventListener('focus', () => {
+      hoveredFooterLink = link;
+      positionFooterUnderline(link);
+    });
+    link.addEventListener('blur', (event) => {
+      if (!footerNav?.contains(event.relatedTarget as Node | null)) {
+        hoveredFooterLink = null;
+        positionFooterUnderline(null);
+      }
+    });
+  });
+
+  footerNav?.addEventListener('mouseleave', () => {
+    hoveredFooterLink = null;
+    positionFooterUnderline(null);
+  });
+
+  window.addEventListener('resize', () => {
+    if (hoveredFooterLink) positionFooterUnderline(hoveredFooterLink);
+  });
+
+  window.addEventListener('lang-change', () => {
+    requestAnimationFrame(() => {
+      if (hoveredFooterLink) positionFooterUnderline(hoveredFooterLink);
+    });
   });
 
   const clock = document.getElementById('footer-clock');
