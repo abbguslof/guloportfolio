@@ -362,7 +362,7 @@ const dynamicFileSystemSv = {
         <!-- Structured biography -->
         <div id="closed-card-content" class="pt-4 sm:pt-5 space-y-5">
           <p class="max-w-[62ch] font-serif text-lg sm:text-xl leading-relaxed text-[#d5dbe1]" data-i18n="term_card_intro">
-            I study computer science at Chalmers, swim sprint freestyle, and run a homelab in Gothenburg.
+            I study computer science at Chalmers and swim competitively.
           </p>
 
           <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono">
@@ -373,33 +373,48 @@ const dynamicFileSystemSv = {
             <a href="#" data-email-link data-email-user="gurra" data-email-domain="gulo.se" class="text-[#e6edf3] hover:text-[#10b981] underline decoration-[#484f58] underline-offset-4 transition-colors whitespace-nowrap">email</a>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5 pt-1">
-            <div>
-              <p class="mb-1 text-xs font-semibold text-[#56b6e8]" data-i18n="term_card_chalmers_title">Chalmers University of Technology</p>
-              <p class="font-serif text-base leading-relaxed text-[#d5dbe1]" data-i18n="term_card_chalmers_desc">
-                I am an RIU athlete enrolled in my second year of Computer Science and Engineering at Chalmers. I balance a full academic course load with training.
-              </p>
-            </div>
+          <button
+            type="button"
+            id="btn-about-more"
+            aria-expanded="false"
+            aria-controls="closed-card-extra"
+            class="inline-flex w-fit items-center gap-1.5 min-h-[40px] sm:min-h-0 py-1 text-xs font-mono text-[#8b949e] hover:text-[#e6edf3] transition-colors cursor-pointer"
+          >
+            <span id="about-more-label" data-i18n="term_card_read_more">Read more</span>
+            <svg id="about-more-arrow" class="h-3.5 w-3.5 transition-transform duration-200" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+              <path d="M3.5 6l4.5 4.5L12.5 6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
 
-            <div>
-              <p class="mb-1 text-xs font-semibold text-[#4fbf8b]" data-i18n="term_card_swim_title">Swimming</p>
-              <p class="font-serif text-base leading-relaxed text-[#d5dbe1]" data-i18n="term_card_swim_desc">
-                I swim sprint freestyle and butterfly for MASS and Growth Objective. Five swim sessions and three gym sessions most weeks.
-              </p>
-            </div>
+          <div id="closed-card-extra" class="hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">
+              <div>
+                <p class="mb-1 text-xs font-semibold text-[#56b6e8]" data-i18n="term_card_chalmers_title">Chalmers University of Technology</p>
+                <p class="font-serif text-base leading-relaxed text-[#d5dbe1]" data-i18n="term_card_chalmers_desc">
+                  I am an RIU athlete in my second year of Computer Science and Engineering at Chalmers. I balance a full course load with training.
+                </p>
+              </div>
 
-            <div>
-              <p class="mb-1 text-xs font-semibold text-[#e0a43a]" data-i18n="term_card_homelab_title">Homelab</p>
-              <p class="font-serif text-base leading-relaxed text-[#d5dbe1]" data-i18n="term_card_homelab_desc">
-                I run a Proxmox server and a Raspberry Pi cluster at home. Websites, game servers, and a few internal tools live there.
-              </p>
-            </div>
+              <div>
+                <p class="mb-1 text-xs font-semibold text-[#4fbf8b]" data-i18n="term_card_swim_title">Swimming</p>
+                <p class="font-serif text-base leading-relaxed text-[#d5dbe1]" data-i18n="term_card_swim_desc">
+                  I swim sprint freestyle and butterfly for MASS and Growth Objective. Most weeks I do five swim sessions and three gym sessions. 50 m and 100 m freestyle and butterfly.
+                </p>
+              </div>
 
-            <div>
-              <p class="mb-1 text-xs font-semibold text-[#b39ae8]" data-i18n="term_card_creative_title">Outside</p>
-              <p class="font-serif text-base leading-relaxed text-[#d5dbe1]" data-i18n="term_card_creative_desc">
-                I hike, climb, cycle, play discgolf, and shoot photo and video on a Sony ZV-E10. I run Arch with Hyprland on my own machines.
-              </p>
+              <div>
+                <p class="mb-1 text-xs font-semibold text-[#e0a43a]" data-i18n="term_card_homelab_title">Homelab</p>
+                <p class="font-serif text-base leading-relaxed text-[#d5dbe1]" data-i18n="term_card_homelab_desc">
+                  I have sold off and shut down my homelab, but I still enjoy it. I am comfortable with Proxmox, servers, and self-hosting after the years I spent tinkering at home.
+                </p>
+              </div>
+
+              <div>
+                <p class="mb-1 text-xs font-semibold text-[#b39ae8]" data-i18n="term_card_creative_title">Outside</p>
+                <p class="font-serif text-base leading-relaxed text-[#d5dbe1]" data-i18n="term_card_creative_desc">
+                  I hike, climb, cycle, ski, play disc golf, and shoot photo and video on a Sony ZV-E10. I run Arch with Hyprland on my own machines.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -796,6 +811,10 @@ const dynamicFileSystemSv = {
 
     const closedCard = document.getElementById('terminal-closed-card');
     const reopenBtn = document.getElementById('btn-reopen-terminal');
+    const aboutMoreBtn = document.getElementById('btn-about-more');
+    const aboutMoreLabel = document.getElementById('about-more-label');
+    const aboutMoreArrow = document.getElementById('about-more-arrow');
+    const aboutMorePanel = document.getElementById('closed-card-extra');
     const titleBar = document.getElementById('terminal-titlebar');
     const titleText = document.getElementById('window-title-text');
     const statusPill = document.getElementById('window-status-pill');
@@ -1566,6 +1585,22 @@ const dynamicFileSystemSv = {
     });
 
     reopenBtn?.addEventListener('click', () => restoreWindow(false));
+
+    aboutMoreBtn?.addEventListener('click', () => {
+      if (!aboutMorePanel) return;
+      const next = aboutMoreBtn.getAttribute('aria-expanded') !== 'true';
+      aboutMorePanel.classList.toggle('hidden', !next);
+      aboutMoreBtn.setAttribute('aria-expanded', next ? 'true' : 'false');
+      if (aboutMoreLabel) {
+        const key = next ? 'term_card_show_less' : 'term_card_read_more';
+        aboutMoreLabel.setAttribute('data-i18n', key);
+        const lang = getSiteLang();
+        aboutMoreLabel.textContent = next
+          ? (lang === 'sv' ? 'Visa mindre' : 'Show less')
+          : (lang === 'sv' ? 'Läs mer' : 'Read more');
+      }
+      aboutMoreArrow?.classList.toggle('rotate-180', next);
+    });
 
     window.addEventListener('hashchange', () => {
       if (window.location.hash === '#about' && !isSubpage && !is404) showAboutCard();

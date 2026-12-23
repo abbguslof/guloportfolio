@@ -558,15 +558,15 @@ export function getBioOutput(lang: LangCode): string {
         ['Studier', '#56b6e8', 'Civilingenjör Datateknik på Chalmers, årskurs två. RIU-idrottare godkänd av Svenska Simförbundet.'],
         ['Simning', '#4fbf8b', 'Sprint frisim och fjäril för MASS och Growth Objective.'],
         ['Linux', '#38bdf8', 'Arch med Hyprland, Neovim och Alacritty på mina egna maskiner.'],
-        ['Homelab', '#e0a43a', 'Proxmox-server och ett Raspberry Pi-kluster med webbplatser, spelservrar och interna verktyg.'],
-        ['Utanför', '#b39ae8', 'Vandring, klättring, cykling, discgolf, golf och foto/video med en Sony ZV-E10.'],
+        ['Homelab', '#e0a43a', 'Har lagt ner mitt homelab, men gillar fortfarande att pyssla med det. Van vid Proxmox, servrar och self-hosting.'],
+        ['Utanför', '#b39ae8', 'Vandring, klättring, cykling, skidåkning, discgolf och foto/video med en Sony ZV-E10.'],
       ]
     : [
         ['Studies', '#56b6e8', 'Computer Science and Engineering at Chalmers, year two. RIU athlete approved by the Swedish Swimming Federation.'],
         ['Swimming', '#4fbf8b', 'Sprint freestyle and butterfly for MASS and Growth Objective.'],
         ['Linux', '#38bdf8', 'Arch with Hyprland, Neovim, and Alacritty on my own machines.'],
-        ['Homelab', '#e0a43a', 'A Proxmox server and a Raspberry Pi cluster running websites, game servers, and internal tools.'],
-        ['Outside', '#b39ae8', 'Hiking, climbing, cycling, discgolf, golf, and photo/video on a Sony ZV-E10.'],
+        ['Homelab', '#e0a43a', 'Shut down my homelab, but still enjoy it. Comfortable with Proxmox, servers, and self-hosting.'],
+        ['Outside', '#b39ae8', 'Hiking, climbing, cycling, skiing, disc golf, and photo/video on a Sony ZV-E10.'],
       ];
 
   const rowsHtml = rows.map(([label, color, value]) => `
@@ -580,7 +580,7 @@ export function getBioOutput(lang: LangCode): string {
   </div>
 
   <p class="text-[#c9d1d9] leading-relaxed">
-    ${isSv ? 'Jag läser datateknik på Chalmers, simmar sprint frisim och driver ett homelab i Göteborg.' : 'I study computer science at Chalmers, swim sprint freestyle, and run a homelab in Gothenburg.'}
+    ${isSv ? 'Jag läser datateknik på Chalmers och simmar på tävlingsnivå.' : 'I study computer science at Chalmers and swim competitively.'}
   </p>
 
   <div class="grid grid-cols-[84px_1fr] sm:grid-cols-[96px_1fr] gap-x-3 gap-y-1 text-[11px]">
