@@ -173,6 +173,7 @@ For schema details and writing guidelines, read [AUTHORING.md](AUTHORING.md).
 - **Footer** (`src/components/Footer.astro`): `gulo.se` label, Gothenburg time, navigation, contact links, an `about` shortcut, and the build date.
 - **Navigation**: the header underline slides and fades on hover and fills with the page colour when active. The header stays solid on scroll.
 - **Keyboard navigation** (`src/scripts/keyboard-nav.ts`): skip link, roving Tab and Shift+Tab, arrow keys for the header, writing filters, tags, cards, and file lists, plus focus handling after filtering and after hiding or restoring the About card.
+- **Holiday decoration** (`src/components/HolidayDecor.astro`, `src/data/holidays.ts`): a small pixel-art sprite (source art in `pixelart/`) appears on the About card or terminal window on matching dates — New Year, National Day, Midsummer, birthday, Halloween, Thanksgiving, Christmas, Semla, and Easter, by the visitor's local date. Clicking budges it in place; six clicks within 3 seconds poofs it for the rest of the session. Tooltips are localised (en/sv) and only shown on hover-capable, non-mobile viewports.
 
 ## Repository Structure
 
@@ -181,6 +182,7 @@ guloportfolio/
 ├── .github/workflows/
 │   ├── deploy.yml            # GitHub Pages deployment
 │   └── ci.yml                # Build check for PRs and develop
+├── pixelart/                 # Holiday sprite source art (.aseprite + .svg)
 ├── public/
 │   ├── CNAME                 # Custom domain (gulo.se)
 │   ├── android-chrome-*.png  # Android Chrome PWA icons
@@ -200,7 +202,7 @@ guloportfolio/
 │   │   ├── downloads/        # JSON metadata descriptors
 │   │   ├── projects/         # Markdown project writeups
 │   │   └── thoughts/         # Markdown notes and articles
-│   ├── data/                 # i18n, fastfetch, status, and terminal files
+│   ├── data/                 # i18n, fastfetch, status, holidays, and terminal files
 │   ├── db/                   # Supabase client (optional backend)
 │   ├── layouts/              # CSP, Open Graph, SEO, and canonical URL
 │   ├── pages/                # index, projects, thoughts, files, ai, 404
