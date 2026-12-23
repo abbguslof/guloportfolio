@@ -831,14 +831,14 @@ const dynamicFileSystemSv = {
     const BOOT_CONFIG = {
       storageKey: 'gulo_boot_intro_played',
       timings: {
-        // Stage 1: Kernel cascade starts at 64ms and finishes at ~440ms + 140ms pause = 580ms (~8% faster)
-        kernelHandoff: 580,
+        // Stage 1: Kernel cascade finishes around 423ms, then a short pause before the splash
+        kernelHandoff: 520,
         // Handoff transition animation duration (ms)
-        handoffAnimMs: 110,
-        // Stage 2: Time centered Gustav splash stays on screen (ms) (2025ms, ~8% faster)
-        splashDuration: 2025,
+        handoffAnimMs: 100,
+        // Stage 2: Time centered Gustav splash stays on screen (ms)
+        splashDuration: 1810,
         // Stage 3: Snappy fade out into interactive shell (ms)
-        exitFadeMs: 140,
+        exitFadeMs: 130,
       },
       i18n: {
         en: {
@@ -905,10 +905,10 @@ const dynamicFileSystemSv = {
       statusEl.textContent = '';
       let charIndex = 0;
 
-      // Slight initial delay (~160ms) so user can take in the card before typing starts
-      const initialDelayMs = 160;
-      const charIntervalMs = 48; // Calibrated typing speed (smooth, readable, not rushed)
-      const dotIntervalMs = 175; // Steady dot pace (~4-5 dots total before boot)
+      // Slight initial delay so user can take in the card before typing starts
+      const initialDelayMs = 145;
+      const charIntervalMs = 45; // Calibrated typing speed (smooth, readable, not rushed)
+      const dotIntervalMs = 160; // Steady dot pace before boot
 
       bootStartTimeout = setTimeout(() => {
         bootTypewriterTimer = setInterval(() => {
@@ -1103,7 +1103,7 @@ const dynamicFileSystemSv = {
         }, BOOT_CONFIG.timings.kernelHandoff);
         bootTimers.push(t1);
 
-        // Stage 2 stays on screen for splashDuration (2025ms)
+        // Stage 2 stays on screen for splashDuration
         const totalDuration = BOOT_CONFIG.timings.kernelHandoff + BOOT_CONFIG.timings.handoffAnimMs + BOOT_CONFIG.timings.splashDuration;
         const tDismiss = setTimeout(() => dismissBootIntro(false), totalDuration);
         bootTimers.push(tDismiss);
@@ -2564,31 +2564,31 @@ const dynamicFileSystemSv = {
 
   .boot-line {
     opacity: 0;
-    animation: bootCascade 0.032s ease-out forwards;
+    animation: bootCascade 0.029s ease-out forwards;
   }
-  .boot-line:nth-child(1)  { animation-delay: 0.064s; }
-  .boot-line:nth-child(2)  { animation-delay: 0.081s; }
-  .boot-line:nth-child(3)  { animation-delay: 0.098s; }
-  .boot-line:nth-child(4)  { animation-delay: 0.114s; }
-  .boot-line:nth-child(5)  { animation-delay: 0.131s; }
-  .boot-line:nth-child(6)  { animation-delay: 0.147s; }
-  .boot-line:nth-child(7)  { animation-delay: 0.166s; }
-  .boot-line:nth-child(8)  { animation-delay: 0.182s; }
-  .boot-line:nth-child(9)  { animation-delay: 0.199s; }
-  .boot-line:nth-child(10) { animation-delay: 0.217s; }
-  .boot-line:nth-child(11) { animation-delay: 0.234s; }
-  .boot-line:nth-child(12) { animation-delay: 0.250s; }
-  .boot-line:nth-child(13) { animation-delay: 0.269s; }
-  .boot-line:nth-child(14) { animation-delay: 0.285s; }
-  .boot-line:nth-child(15) { animation-delay: 0.304s; }
-  .boot-line:nth-child(16) { animation-delay: 0.320s; }
-  .boot-line:nth-child(17) { animation-delay: 0.337s; }
-  .boot-line:nth-child(18) { animation-delay: 0.353s; }
-  .boot-line:nth-child(19) { animation-delay: 0.372s; }
-  .boot-line:nth-child(20) { animation-delay: 0.388s; }
-  .boot-line:nth-child(21) { animation-delay: 0.405s; }
-  .boot-line:nth-child(22) { animation-delay: 0.421s; }
-  .boot-line:nth-child(23) { animation-delay: 0.438s; }
+  .boot-line:nth-child(1)  { animation-delay: 0.058s; }
+  .boot-line:nth-child(2)  { animation-delay: 0.073s; }
+  .boot-line:nth-child(3)  { animation-delay: 0.088s; }
+  .boot-line:nth-child(4)  { animation-delay: 0.103s; }
+  .boot-line:nth-child(5)  { animation-delay: 0.118s; }
+  .boot-line:nth-child(6)  { animation-delay: 0.132s; }
+  .boot-line:nth-child(7)  { animation-delay: 0.149s; }
+  .boot-line:nth-child(8)  { animation-delay: 0.164s; }
+  .boot-line:nth-child(9)  { animation-delay: 0.179s; }
+  .boot-line:nth-child(10) { animation-delay: 0.195s; }
+  .boot-line:nth-child(11) { animation-delay: 0.211s; }
+  .boot-line:nth-child(12) { animation-delay: 0.225s; }
+  .boot-line:nth-child(13) { animation-delay: 0.242s; }
+  .boot-line:nth-child(14) { animation-delay: 0.257s; }
+  .boot-line:nth-child(15) { animation-delay: 0.274s; }
+  .boot-line:nth-child(16) { animation-delay: 0.288s; }
+  .boot-line:nth-child(17) { animation-delay: 0.303s; }
+  .boot-line:nth-child(18) { animation-delay: 0.318s; }
+  .boot-line:nth-child(19) { animation-delay: 0.335s; }
+  .boot-line:nth-child(20) { animation-delay: 0.349s; }
+  .boot-line:nth-child(21) { animation-delay: 0.365s; }
+  .boot-line:nth-child(22) { animation-delay: 0.379s; }
+  .boot-line:nth-child(23) { animation-delay: 0.394s; }
 
   @keyframes bootConsoleHandoff {
     0% {
@@ -2609,7 +2609,7 @@ const dynamicFileSystemSv = {
   }
 
   .boot-console-exit {
-    animation: bootConsoleHandoff 0.11s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    animation: bootConsoleHandoff 0.1s cubic-bezier(0.4, 0, 0.2, 1) forwards;
   }
 
   @keyframes bootSplashEnter {
@@ -2626,7 +2626,7 @@ const dynamicFileSystemSv = {
   }
 
   .boot-stage-logo-animate {
-    animation: bootSplashEnter 0.17s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: bootSplashEnter 0.16s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
   @keyframes bootCursorPulse {
